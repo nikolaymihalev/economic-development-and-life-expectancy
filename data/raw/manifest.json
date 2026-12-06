@@ -1,0 +1,143 @@
+{
+  "schema_version": 1,
+  "datasets": {
+    "gdp": {
+      "status": "downloaded",
+      "files": [
+        {
+          "path": "world_bank/gdp.page-001.json",
+          "filename": "gdp.page-001.json",
+          "size_bytes": 1586826,
+          "sha256": "820b65ec533fccc50abcd61cbbc6ccec9cafc88eef2efe45beb12b26bc786d11",
+          "requested_url": "https://api.worldbank.org/v2/country/all/indicator/NY.GDP.PCAP.PP.KD?date=2000%3A2023&format=json&per_page=20000&source=2&page=1",
+          "resolved_url": "https://api.worldbank.org/v2/country/all/indicator/NY.GDP.PCAP.PP.KD?date=2000%3A2023&format=json&per_page=20000&source=2&page=1",
+          "retrieved_at_utc": "2026-12-06T13:31:12+00:00",
+          "content_type": "application/json;charset=utf-8",
+          "etag": null,
+          "last_modified": "Sun, 06 Dec 2026 13:31:12 GMT"
+        }
+      ]
+    },
+    "countries": {
+      "status": "downloaded",
+      "files": [
+        {
+          "path": "world_bank/countries.page-001.json",
+          "filename": "countries.page-001.json",
+          "size_bytes": 113954,
+          "sha256": "c9acf3932785191a649cbc04c3056af4cf64a236e5c3b49d49be25ddb0440bce",
+          "requested_url": "https://api.worldbank.org/v2/country?format=json&per_page=400&page=1",
+          "resolved_url": "https://api.worldbank.org/v2/country?format=json&per_page=400&page=1",
+          "retrieved_at_utc": "2026-12-06T13:31:12+00:00",
+          "content_type": "application/json;charset=utf-8",
+          "etag": null,
+          "last_modified": "Sat, 05 Dec 2026 10:25:44 GMT"
+        }
+      ]
+    },
+    "indicator": {
+      "status": "downloaded",
+      "files": [
+        {
+          "path": "world_bank/indicator.page-001.json",
+          "filename": "indicator.page-001.json",
+          "size_bytes": 2445,
+          "sha256": "f3eb0a9e0969af8d7c0d783ffd9331d24163a87cb2e89f323ac3122614147cf4",
+          "requested_url": "https://api.worldbank.org/v2/indicator/NY.GDP.PCAP.PP.KD?format=json&source=2&per_page=100&page=1",
+          "resolved_url": "https://api.worldbank.org/v2/indicator/NY.GDP.PCAP.PP.KD?format=json&source=2&per_page=100&page=1",
+          "retrieved_at_utc": "2026-12-06T13:31:13+00:00",
+          "content_type": "application/json;charset=utf-8",
+          "etag": null,
+          "last_modified": "Sun, 06 Dec 2026 13:31:13 GMT"
+        }
+      ]
+    },
+    "life_expectancy": {
+      "status": "downloaded",
+      "files": [
+        {
+          "path": "united_nations/life-expectancy-unwpp.csv",
+          "filename": "life-expectancy-unwpp.csv",
+          "size_bytes": 508969,
+          "sha256": "669f0af6e4f384888e1bdeaca350e7e6c2f6540d1aa8174221b10761a8f8881f",
+          "requested_url": "https://ourworldindata.org/grapher/life-expectancy-unwpp.csv",
+          "resolved_url": "https://ourworldindata.org/grapher/life-expectancy-unwpp.csv",
+          "retrieved_at_utc": "2026-12-06T13:37:52+00:00",
+          "content_type": "text/csv",
+          "etag": null,
+          "last_modified": "Sun, 06 Dec 2026 13:31:13 GMT"
+        }
+      ]
+    },
+    "life_metadata": {
+      "status": "downloaded",
+      "files": [
+        {
+          "path": "united_nations/life-expectancy-unwpp.metadata.json",
+          "filename": "life-expectancy-unwpp.metadata.json",
+          "size_bytes": 2094,
+          "sha256": "3e3fea26ebb2bc9ee43714c349767478b9816744cf8beb59faaaf7bd5e5c7c73",
+          "requested_url": "https://ourworldindata.org/grapher/life-expectancy-unwpp.metadata.json",
+          "resolved_url": "https://ourworldindata.org/grapher/life-expectancy-unwpp.metadata.json",
+          "retrieved_at_utc": "2026-12-06T13:31:13+00:00",
+          "content_type": "application/json",
+          "etag": null,
+          "last_modified": null
+        }
+      ]
+    },
+    "classification_page": {
+      "status": "downloaded",
+      "files": [
+        {
+          "path": "world_bank/income_classification_source.html",
+          "filename": "income_classification_source.html",
+          "size_bytes": 258936,
+          "sha256": "b28aa6992c7a8a6c356689ad1c1fdcf972ae555b9b24c1bb6d7645b082ad60f8",
+          "requested_url": "https://datahelpdesk.worldbank.org/knowledgebase/articles/906519-world-bank-country-and-lending-groups",
+          "resolved_url": "https://datahelpdesk.worldbank.org/knowledgebase/articles/906519-world-bank-country-and-lending-groups",
+          "retrieved_at_utc": "2026-12-06T13:31:14+00:00",
+          "content_type": "text/html; charset=utf-8",
+          "etag": "W/\"b28aa6992c7a8a6c356689ad1c1fdcf9\"",
+          "last_modified": null
+        }
+      ]
+    },
+    "income_history": {
+      "status": "downloaded",
+      "files": [
+        {
+          "path": "world_bank/historical_income_classification.xlsx",
+          "filename": "historical_income_classification.xlsx",
+          "size_bytes": 115957,
+          "sha256": "a4024eb8052150155034559daf053aabbc16336d8290efeb5629e6eeb6515a60",
+          "requested_url": "https://ddh-openapi.worldbank.org/resources/DR0095334/download",
+          "resolved_url": "https://ddh-openapi.worldbank.org/resources/DR0095334/download",
+          "retrieved_at_utc": "2026-12-06T13:31:18+00:00",
+          "content_type": "application/octet-stream",
+          "etag": null,
+          "last_modified": null
+        }
+      ]
+    },
+    "life_source_metadata": {
+      "status": "downloaded",
+      "files": [
+        {
+          "path": "united_nations/life-expectancy-unwpp.source-metadata.json",
+          "filename": "life-expectancy-unwpp.source-metadata.json",
+          "size_bytes": 18559,
+          "sha256": "f4cce52c128e84bd4494499d5d66d913af6633901dcd945fd73cbc36b60264bc",
+          "requested_url": "https://api.ourworldindata.org/v1/indicators/950927.metadata.json",
+          "resolved_url": "https://api.ourworldindata.org/v1/indicators/950927.metadata.json",
+          "retrieved_at_utc": "2026-12-06T13:52:23+00:00",
+          "content_type": "application/json",
+          "etag": "W/\"aae6e135b1ad84709396907c8519a808\"",
+          "last_modified": "Thu, 22 Oct 2026 21:17:29 GMT"
+        }
+      ]
+    }
+  },
+  "last_run_at_utc": "2026-12-06T13:55:01+00:00",
+  "last_run_failures": []
+}
