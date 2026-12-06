@@ -1,0 +1,1473 @@
+{
+  "generated_at_utc": "2026-12-06T13:53:56+00:00",
+  "files": {
+    "gdp": [
+      {
+        "file": "world_bank/gdp.page-001.json",
+        "size_bytes": 1586826
+      }
+    ],
+    "countries": [
+      {
+        "file": "world_bank/countries.page-001.json",
+        "size_bytes": 113954
+      }
+    ],
+    "indicator": [
+      {
+        "file": "world_bank/indicator.page-001.json",
+        "size_bytes": 2445
+      }
+    ],
+    "life_expectancy": [
+      {
+        "file": "united_nations/life-expectancy-unwpp.csv",
+        "size_bytes": 508969
+      }
+    ],
+    "life_metadata": [
+      {
+        "file": "united_nations/life-expectancy-unwpp.metadata.json",
+        "size_bytes": 2094
+      }
+    ],
+    "life_source_metadata": [
+      {
+        "file": "united_nations/life-expectancy-unwpp.source-metadata.json",
+        "size_bytes": 18559
+      }
+    ],
+    "classification_page": [
+      {
+        "file": "world_bank/income_classification_source.html",
+        "size_bytes": 258936
+      }
+    ],
+    "income_history": [
+      {
+        "file": "world_bank/historical_income_classification.xlsx",
+        "size_bytes": 115957
+      }
+    ]
+  },
+  "datasets": {
+    "gdp": {
+      "rows": 6384,
+      "columns": 10,
+      "dtypes": {
+        "countryiso3code": "object",
+        "date": "object",
+        "value": "float64",
+        "unit": "object",
+        "obs_status": "object",
+        "decimal": "int64",
+        "indicator.id": "object",
+        "indicator.value": "object",
+        "country.id": "object",
+        "country.value": "object"
+      },
+      "missing": {
+        "countryiso3code": {
+          "count": 0,
+          "percent": 0.0
+        },
+        "date": {
+          "count": 0,
+          "percent": 0.0
+        },
+        "value": {
+          "count": 511,
+          "percent": 8.00438596491228
+        },
+        "unit": {
+          "count": 0,
+          "percent": 0.0
+        },
+        "obs_status": {
+          "count": 0,
+          "percent": 0.0
+        },
+        "decimal": {
+          "count": 0,
+          "percent": 0.0
+        },
+        "indicator.id": {
+          "count": 0,
+          "percent": 0.0
+        },
+        "indicator.value": {
+          "count": 0,
+          "percent": 0.0
+        },
+        "country.id": {
+          "count": 0,
+          "percent": 0.0
+        },
+        "country.value": {
+          "count": 0,
+          "percent": 0.0
+        }
+      },
+      "blank_strings": {
+        "countryiso3code": 120,
+        "date": 0,
+        "value": 0,
+        "unit": 6384,
+        "obs_status": 6384,
+        "decimal": 0,
+        "indicator.id": 0,
+        "indicator.value": 0,
+        "country.id": 0,
+        "country.value": 0
+      },
+      "candidate_key": [
+        "country.id",
+        "date"
+      ],
+      "duplicate_key_rows": 0,
+      "duplicate_key_excess": 0,
+      "null_key_rows": 0,
+      "year_range": [
+        2000,
+        2023
+      ],
+      "distinct_entities": 266,
+      "api_pagination": [
+        {
+          "page": 1,
+          "pages": 1,
+          "per_page": 20000,
+          "total": 6384,
+          "sourceid": "2",
+          "lastupdated": "2026-11-11"
+        }
+      ],
+      "code_issues": {
+        "null_rows": 0,
+        "non_iso3_shaped_codes": [
+          ""
+        ],
+        "note": "Three letters are a syntax check, not proof of ISO membership."
+      },
+      "iso3_year_duplicate_rows": 120,
+      "bulgaria": {
+        "rows": 24,
+        "nonmissing_values": 24,
+        "year_range": [
+          2000,
+          2023
+        ],
+        "reference_2023": {
+          "rows": 1,
+          "nonmissing_values": 1,
+          "distinct_entities": 1
+        }
+      },
+      "reference_2023": {
+        "rows": 266,
+        "nonmissing_values": 245,
+        "distinct_entities": 266
+      },
+      "aggregate_entities": [
+        "Africa Eastern and Southern",
+        "Africa Western and Central",
+        "Arab World",
+        "Caribbean small states",
+        "Central Europe and the Baltics",
+        "Early-demographic dividend",
+        "East Asia & Pacific",
+        "East Asia & Pacific (IDA & IBRD countries)",
+        "East Asia & Pacific (excluding high income)",
+        "Euro area",
+        "Europe & Central Asia",
+        "Europe & Central Asia (IDA & IBRD countries)",
+        "Europe & Central Asia (excluding high income)",
+        "European Union",
+        "Fragility, Conflict, and Violence (FCV) situations",
+        "Heavily indebted poor countries (HIPC)",
+        "High income",
+        "IBRD only",
+        "IDA & IBRD total",
+        "IDA blend",
+        "IDA only",
+        "IDA total",
+        "Late-demographic dividend",
+        "Latin America & Caribbean",
+        "Latin America & Caribbean (excluding high income)",
+        "Latin America & the Caribbean (IDA & IBRD countries)",
+        "Least developed countries: UN classification",
+        "Low & middle income",
+        "Low income",
+        "Lower middle income",
+        "Middle East, North Africa, Afghanistan & Pakistan",
+        "Middle East, North Africa, Afghanistan & Pakistan (IDA & IBRD)",
+        "Middle East, North Africa, Afghanistan & Pakistan (excluding high income)",
+        "Middle income",
+        "North America",
+        "Not classified",
+        "OECD members",
+        "Other small states",
+        "Pacific island small states",
+        "Post-demographic dividend",
+        "Pre-demographic dividend",
+        "Small states",
+        "South Asia",
+        "South Asia (IDA & IBRD)",
+        "Sub-Saharan Africa",
+        "Sub-Saharan Africa (IDA & IBRD countries)",
+        "Sub-Saharan Africa (excluding high income)",
+        "Upper middle income",
+        "World"
+      ],
+      "aggregate_rows": 1176,
+      "nonaggregate_reference_2023": {
+        "rows": 217,
+        "nonmissing_values": 197,
+        "distinct_entities": 217
+      },
+      "codes_absent_from_country_metadata": [
+        ""
+      ],
+      "entities_with_blank_iso3": [
+        "High income",
+        "Low income",
+        "Lower middle income",
+        "Not classified",
+        "Upper middle income"
+      ],
+      "aggregation_method": "Match GDP country.id to metadata iso2Code and region.id='NA'; this also identifies blank-ISO3 aggregates."
+    },
+    "countries": {
+      "rows": 296,
+      "columns": 18,
+      "dtypes": {
+        "id": "object",
+        "iso2Code": "object",
+        "name": "object",
+        "capitalCity": "object",
+        "longitude": "object",
+        "latitude": "object",
+        "region.id": "object",
+        "region.iso2code": "object",
+        "region.value": "object",
+        "adminregion.id": "object",
+        "adminregion.iso2code": "object",
+        "adminregion.value": "object",
+        "incomeLevel.id": "object",
+        "incomeLevel.iso2code": "object",
+        "incomeLevel.value": "object",
+        "lendingType.id": "object",
+        "lendingType.iso2code": "object",
+        "lendingType.value": "object"
+      },
+      "missing": {
+        "id": {
+          "count": 0,
+          "percent": 0.0
+        },
+        "iso2Code": {
+          "count": 0,
+          "percent": 0.0
+        },
+        "name": {
+          "count": 0,
+          "percent": 0.0
+        },
+        "capitalCity": {
+          "count": 0,
+          "percent": 0.0
+        },
+        "longitude": {
+          "count": 0,
+          "percent": 0.0
+        },
+        "latitude": {
+          "count": 0,
+          "percent": 0.0
+        },
+        "region.id": {
+          "count": 0,
+          "percent": 0.0
+        },
+        "region.iso2code": {
+          "count": 0,
+          "percent": 0.0
+        },
+        "region.value": {
+          "count": 0,
+          "percent": 0.0
+        },
+        "adminregion.id": {
+          "count": 0,
+          "percent": 0.0
+        },
+        "adminregion.iso2code": {
+          "count": 0,
+          "percent": 0.0
+        },
+        "adminregion.value": {
+          "count": 0,
+          "percent": 0.0
+        },
+        "incomeLevel.id": {
+          "count": 0,
+          "percent": 0.0
+        },
+        "incomeLevel.iso2code": {
+          "count": 0,
+          "percent": 0.0
+        },
+        "incomeLevel.value": {
+          "count": 0,
+          "percent": 0.0
+        },
+        "lendingType.id": {
+          "count": 0,
+          "percent": 0.0
+        },
+        "lendingType.iso2code": {
+          "count": 0,
+          "percent": 0.0
+        },
+        "lendingType.value": {
+          "count": 0,
+          "percent": 0.0
+        }
+      },
+      "blank_strings": {
+        "id": 0,
+        "iso2Code": 0,
+        "name": 0,
+        "capitalCity": 85,
+        "longitude": 85,
+        "latitude": 85,
+        "region.id": 0,
+        "region.iso2code": 0,
+        "region.value": 0,
+        "adminregion.id": 165,
+        "adminregion.iso2code": 165,
+        "adminregion.value": 165,
+        "incomeLevel.id": 0,
+        "incomeLevel.iso2code": 0,
+        "incomeLevel.value": 0,
+        "lendingType.id": 79,
+        "lendingType.iso2code": 79,
+        "lendingType.value": 0
+      },
+      "candidate_key": [
+        "id"
+      ],
+      "duplicate_key_rows": 0,
+      "duplicate_key_excess": 0,
+      "null_key_rows": 0,
+      "api_pagination": [
+        {
+          "page": 1,
+          "pages": 1,
+          "per_page": "400",
+          "total": 296
+        }
+      ]
+    },
+    "indicator": {
+      "rows": 1,
+      "columns": 8,
+      "dtypes": {
+        "id": "object",
+        "name": "object",
+        "unit": "object",
+        "sourceNote": "object",
+        "sourceOrganization": "object",
+        "topics": "object",
+        "source.id": "object",
+        "source.value": "object"
+      },
+      "missing": {
+        "id": {
+          "count": 0,
+          "percent": 0.0
+        },
+        "name": {
+          "count": 0,
+          "percent": 0.0
+        },
+        "unit": {
+          "count": 0,
+          "percent": 0.0
+        },
+        "sourceNote": {
+          "count": 0,
+          "percent": 0.0
+        },
+        "sourceOrganization": {
+          "count": 0,
+          "percent": 0.0
+        },
+        "topics": {
+          "count": 0,
+          "percent": 0.0
+        },
+        "source.id": {
+          "count": 0,
+          "percent": 0.0
+        },
+        "source.value": {
+          "count": 0,
+          "percent": 0.0
+        }
+      },
+      "blank_strings": {
+        "id": 0,
+        "name": 0,
+        "unit": 1,
+        "sourceNote": 0,
+        "sourceOrganization": 0,
+        "topics": 0,
+        "source.id": 0,
+        "source.value": 0
+      },
+      "candidate_key": [
+        "id"
+      ],
+      "duplicate_key_rows": 0,
+      "duplicate_key_excess": 0,
+      "null_key_rows": 0,
+      "api_pagination": [
+        {
+          "page": 1,
+          "pages": 1,
+          "per_page": "100",
+          "total": 1
+        }
+      ]
+    },
+    "life_expectancy": {
+      "rows": 18722,
+      "columns": 4,
+      "dtypes": {
+        "Entity": "object",
+        "Code": "object",
+        "Year": "int64",
+        "Life expectancy at birth": "float64"
+      },
+      "missing": {
+        "Entity": {
+          "count": 0,
+          "percent": 0.0
+        },
+        "Code": {
+          "count": 370,
+          "percent": 1.9762845849802373
+        },
+        "Year": {
+          "count": 0,
+          "percent": 0.0
+        },
+        "Life expectancy at birth": {
+          "count": 0,
+          "percent": 0.0
+        }
+      },
+      "blank_strings": {
+        "Entity": 0,
+        "Code": 0,
+        "Year": 0,
+        "Life expectancy at birth": 0
+      },
+      "candidate_key": [
+        "Entity",
+        "Year"
+      ],
+      "duplicate_key_rows": 0,
+      "duplicate_key_excess": 0,
+      "null_key_rows": 0,
+      "year_range": [
+        1950,
+        2023
+      ],
+      "distinct_entities": 253,
+      "code_issues": {
+        "null_rows": 370,
+        "non_iso3_shaped_codes": [
+          "OWID_HIC",
+          "OWID_KOS",
+          "OWID_LIC",
+          "OWID_LMC",
+          "OWID_UMC",
+          "OWID_WRL",
+          "UN_AFR",
+          "UN_ASI",
+          "UN_EUR",
+          "UN_LAC",
+          "UN_NAM",
+          "UN_OCE"
+        ],
+        "note": "Three letters are a syntax check, not proof of ISO membership."
+      },
+      "bulgaria": {
+        "rows": 74,
+        "nonmissing_values": 74,
+        "year_range": [
+          1950,
+          2023
+        ],
+        "reference_2023": {
+          "rows": 1,
+          "nonmissing_values": 1,
+          "distinct_entities": 1
+        }
+      },
+      "reference_2023": {
+        "rows": 253,
+        "nonmissing_values": 253,
+        "distinct_entities": 253
+      },
+      "coded_year_duplicate_rows": 0,
+      "uncoded_entities": [
+        "Least developed countries",
+        "Less developed regions",
+        "Less developed regions, excluding China",
+        "Less developed regions, excluding least developed countries",
+        "More developed regions"
+      ],
+      "owid_entities": [
+        "High-income countries",
+        "Kosovo",
+        "Low-income countries",
+        "Lower-middle-income countries",
+        "Upper-middle-income countries",
+        "World"
+      ],
+      "un_region_entities": [
+        "Africa (UN)",
+        "Asia (UN)",
+        "Europe (UN)",
+        "Latin America and the Caribbean (UN)",
+        "Northern America (UN)",
+        "Oceania (UN)"
+      ],
+      "intended_period": {
+        "rows": 6072,
+        "columns": 4,
+        "dtypes": {
+          "Entity": "object",
+          "Code": "object",
+          "Year": "int64",
+          "Life expectancy at birth": "float64"
+        },
+        "missing": {
+          "Entity": {
+            "count": 0,
+            "percent": 0.0
+          },
+          "Code": {
+            "count": 120,
+            "percent": 1.9762845849802373
+          },
+          "Year": {
+            "count": 0,
+            "percent": 0.0
+          },
+          "Life expectancy at birth": {
+            "count": 0,
+            "percent": 0.0
+          }
+        },
+        "blank_strings": {
+          "Entity": 0,
+          "Code": 0,
+          "Year": 0,
+          "Life expectancy at birth": 0
+        },
+        "candidate_key": [
+          "Entity",
+          "Year"
+        ],
+        "duplicate_key_rows": 0,
+        "duplicate_key_excess": 0,
+        "null_key_rows": 0,
+        "year_range": [
+          2000,
+          2023
+        ],
+        "distinct_entities": 253
+      },
+      "world_bank_matched_aggregates": []
+    },
+    "life_metadata": {
+      "top_level_keys": [
+        "chart",
+        "columns",
+        "dateDownloaded"
+      ],
+      "indicator": {
+        "titleShort": "Life expectancy at birth",
+        "titleLong": "Life expectancy at birth - UN WPP",
+        "descriptionShort": "Period life expectancy at birth.",
+        "descriptionKey": "- This is period life expectancy — a snapshot of mortality rates in a single year. It does *not* follow a real generation of people; it tells you how long someone would live if the year's age-specific death rates stayed the same for the rest of their life.\n- Future values are the mean of thousands of trajectories simulated by the UN. When fitting its projection model, the UN excluded observed life expectancies for 2020 to 2023 so COVID-19's temporary impact wouldn't distort the long-run trend.",
+        "descriptionProcessing": "For ages above 0, the UN reports life expectancy as the years a person at that age has left to live. We add the starting age back so the chart shows the *expected age at death* — for example, a 65-year-old with 17 years remaining is shown as 82.",
+        "shortUnit": "years",
+        "unit": "years",
+        "timespan": "1950-2023",
+        "type": "Numeric",
+        "owidVariableId": 950927,
+        "shortName": "life_expectancy__sex_all__age_0__variant_estimates",
+        "lastUpdated": "2024-07-12",
+        "nextUpdate": "2027-07-12",
+        "citationShort": "UN, World Population Prospects (2024) – processed by Our World in Data",
+        "citationLong": "UN, World Population Prospects (2024) – processed by Our World in Data. “Life expectancy at birth – UN WPP” [dataset]. United Nations, “World Population Prospects”; United Nations, “World Population Prospects – Interim Update” [original data].",
+        "fullMetadata": "https://api.ourworldindata.org/v1/indicators/950927.metadata.json"
+      },
+      "historical_estimates_verified": true
+    },
+    "life_source_metadata": {
+      "id": 950927,
+      "name": "Life expectancy - Sex: all - Age: 0 - Variant: estimates",
+      "datasetName": "World Population Prospects",
+      "datasetVersion": "2024-07-12",
+      "timespan": "1950-2023",
+      "nonRedistributable": false,
+      "origins": [
+        {
+          "id": 6893,
+          "titleSnapshot": "World Population Prospects, Demographic indicators",
+          "title": "World Population Prospects",
+          "description": "World Population Prospects 2024 is the 28th edition of the official estimates and projections of the global population that have been published by the United Nations since 1951. The estimates are based on all available sources of data on population size and levels of fertility, mortality and international migration for 237 countries or areas. If you have questions about this dataset, please refer to [their FAQ](https://population.un.org/wpp/faqs). You can also explore [data sources](https://population.un.org/wpp/data-sources) for each country or visit [their main page](https://population.un.org/wpp/) for more details.",
+          "producer": "United Nations",
+          "citationFull": "United Nations, Department of Economic and Social Affairs, Population Division (2024). World Population Prospects 2024, Online Edition.",
+          "attribution": "UN, World Population Prospects (2024)",
+          "attributionShort": "UN WPP",
+          "urlMain": "https://population.un.org/wpp/downloads/",
+          "urlDownload": "https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/EXCEL_FILES/1_General/WPP2024_GEN_F01_DEMOGRAPHIC_INDICATORS_FULL.xlsx",
+          "dateAccessed": "2024-07-11",
+          "datePublished": "2024-07-11",
+          "license": {
+            "url": "https://population.un.org/wpp/downloads/",
+            "name": "CC BY 3.0 IGO"
+          }
+        },
+        {
+          "id": 21641,
+          "titleSnapshot": "World Population Prospects – Interim Update (2026-01-19, Togo)",
+          "title": "World Population Prospects – Interim Update",
+          "description": "World Population Prospects 2024 is the 28th edition of the official estimates and projections of the global population that have been published by the United Nations since 1951. The estimates are based on all available sources of data on population size and levels of fertility, mortality and international migration for 237 countries or areas. If you have questions about this dataset, please refer to [their FAQ](https://population.un.org/wpp/faqs). You can also explore [data sources](https://population.un.org/wpp/data-sources) for each country or visit [their main page](https://population.un.org/wpp/) for more details.\n\nThis is an interim update containing revised medium-variant estimates and projections for Togo.",
+          "producer": "United Nations",
+          "citationFull": "United Nations, Department of Economic and Social Affairs, Population Division (2024). World Population Prospects 2024, Online Edition.",
+          "attribution": "UN, World Population Prospects (2024)",
+          "attributionShort": "UN WPP",
+          "urlMain": "https://population.un.org/wpp/downloads/",
+          "urlDownload": "https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/WPP2024_CSV_files_update.zip",
+          "dateAccessed": "2026-03-31",
+          "datePublished": "2026-01-19",
+          "license": {
+            "url": "https://population.un.org/wpp/downloads/",
+            "name": "CC BY 3.0 IGO"
+          }
+        }
+      ]
+    },
+    "classification_page": {
+      "status": "Validated official historical workbook link"
+    },
+    "income_history": {
+      "sheets": {
+        "Parameters": {
+          "physical_rows": 10,
+          "physical_columns": 2,
+          "preview": [
+            [
+              "Label",
+              "Value",
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            [
+              "Fiscal Yeay",
+              "FY21",
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            [
+              "Publication Date",
+              "(July 2020)",
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            [
+              "Low Income Threshold",
+              "$1,035 or less",
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            [
+              "Lower Middle Income Range",
+              "$1,036  to $4,045",
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            [
+              "Upper Middle Income Range",
+              "$4,046 to $12,535",
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            [
+              "High Income Threshold",
+              "$12,536 or more",
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            [
+              "Number of economies",
+              189,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            [
+              "GNI Year",
+              2019,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ]
+          ]
+        },
+        "Thresholds": {
+          "physical_rows": 47,
+          "physical_columns": 55,
+          "preview": [
+            [
+              "World Bank GNI per capita Operational",
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            [
+              "Guidelines & Analytical Classifications",
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            [
+              null,
+              "Original reference values and documents",
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            [
+              "Document:",
+              "IDA/R73-7",
+              "R73-291",
+              "R74-256",
+              null,
+              "R76-204",
+              null,
+              "SecM80-533",
+              "SecM81-607",
+              null
+            ],
+            [
+              "Date:",
+              "1973-03-06 00:00:00",
+              "1974-01-22 00:00:00",
+              "1974-12-11 00:00:00",
+              null,
+              "1976-09-07 00:00:00",
+              null,
+              "1980-07-01 00:00:00",
+              "1981-07-08 00:00:00",
+              "1982-07-23 00:00:00"
+            ],
+            [
+              "Bank's fiscal year:",
+              null,
+              null,
+              null,
+              null,
+              "FY77",
+              "FY80",
+              "FY81",
+              "FY82",
+              "FY83"
+            ],
+            [
+              "Data for calendar year :",
+              1970,
+              1971,
+              1972,
+              1974,
+              1975,
+              1978,
+              1979,
+              1980,
+              1981
+            ],
+            [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            [
+              "Bank Operational Lending Categories",
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ]
+          ]
+        },
+        "Country Analytical History": {
+          "physical_rows": 235,
+          "physical_columns": 254,
+          "preview": [
+            [
+              null,
+              "World Bank Analytical Classifications",
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            [
+              null,
+              "(presented in World Development Indicators)",
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            [
+              null,
+              "GNI per capita in US$ (Atlas methodology)",
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            [
+              null,
+              "Bank's fiscal year:",
+              "FY89",
+              "FY90",
+              "FY91",
+              "FY92",
+              "FY93",
+              "FY94",
+              "FY95",
+              "FY96"
+            ],
+            [
+              null,
+              "Data for calendar year :",
+              1987,
+              1988,
+              1989,
+              1990,
+              1991,
+              1992,
+              1993,
+              1994
+            ],
+            [
+              "AFG",
+              "Afghanistan",
+              "L",
+              "L",
+              "L",
+              "L",
+              "L",
+              "L",
+              "L",
+              "L"
+            ],
+            [
+              "ALB",
+              "Albania",
+              "..",
+              "..",
+              "..",
+              "LM",
+              "LM",
+              "LM",
+              "L",
+              "L"
+            ],
+            [
+              "DZA",
+              "Algeria",
+              "UM",
+              "UM",
+              "LM",
+              "LM",
+              "LM",
+              "LM",
+              "LM",
+              "LM"
+            ]
+          ]
+        },
+        "Operational Category Change": {
+          "physical_rows": 487,
+          "physical_columns": 11,
+          "preview": [
+            [
+              "World Bank Operational Income Category Changes",
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            [
+              "(Note: change of operational income category does not designate a change in lending classification (see https://datahelpdesk.worldbank.org/knowledgebase/articles/378834-how-does-the-world-bank-classify-countries for more information.)",
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            [
+              "I. Civil Works Preference",
+              null,
+              null,
+              null,
+              "From FY09 onward:",
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            [
+              "II. IDA Eligibility or 20-Year IBRD Terms",
+              null,
+              null,
+              null,
+              "I. Civil Works Preference",
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            [
+              "III. 17-Year IBRD Terms",
+              null,
+              null,
+              null,
+              "II. Effective IDA Eligibility",
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            [
+              "IV. 15-Year IBRD Terms",
+              null,
+              null,
+              null,
+              "III. IBRD Terms",
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            [
+              "V. IBRD Graduation",
+              null,
+              null,
+              null,
+              "IV. IBRD Graduation",
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ]
+          ]
+        },
+        "Country Indebtedness History": {
+          "physical_rows": 241,
+          "physical_columns": 28,
+          "preview": [
+            [
+              null,
+              "World Bank Indebtedness Classifications",
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            [
+              null,
+              "(presented in Global Development Finance)",
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            [
+              null,
+              "As of April 2006, the World Bank no longer classifies countries by indebtedness level.",
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            [
+              null,
+              "Severely indebted (SIN)",
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            [
+              null,
+              "Moderately indebted (MIN)",
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            [
+              null,
+              "Less indebted (LIN)",
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            [
+              null,
+              "Not classified by indebtedness (NIN)",
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ]
+          ]
+        }
+      },
+      "history": {
+        "header_rows_1_based": {
+          "fiscal_year": 5,
+          "gni_calendar_year": 6,
+          "first_economy": 7
+        },
+        "economy_rows": 223,
+        "year_columns": 39,
+        "year_range": [
+          1987,
+          2025
+        ],
+        "fiscal_year_labels": [
+          "FY89",
+          "FY90",
+          "FY91",
+          "FY92",
+          "FY93",
+          "FY94",
+          "FY95",
+          "FY96",
+          "FY97",
+          "FY98",
+          "FY99",
+          "FY00",
+          "FY01",
+          "FY02",
+          "FY03",
+          "FY04",
+          "FY05",
+          "FY06",
+          "FY07",
+          "FY08",
+          "FY09",
+          "FY10",
+          "FY11",
+          "FY12",
+          "FY13",
+          "FY14",
+          "FY15",
+          "FY16",
+          "FY17",
+          "FY18",
+          "FY19",
+          "FY20",
+          "FY21",
+          "FY22",
+          "FY23",
+          "FY24",
+          "FY25",
+          "FY26",
+          "FY27"
+        ],
+        "gni_year_to_fiscal_year": {
+          "1987": "FY89",
+          "1988": "FY90",
+          "1989": "FY91",
+          "1990": "FY92",
+          "1991": "FY93",
+          "1992": "FY94",
+          "1993": "FY95",
+          "1994": "FY96",
+          "1995": "FY97",
+          "1996": "FY98",
+          "1997": "FY99",
+          "1998": "FY00",
+          "1999": "FY01",
+          "2000": "FY02",
+          "2001": "FY03",
+          "2002": "FY04",
+          "2003": "FY05",
+          "2004": "FY06",
+          "2005": "FY07",
+          "2006": "FY08",
+          "2007": "FY09",
+          "2008": "FY10",
+          "2009": "FY11",
+          "2010": "FY12",
+          "2011": "FY13",
+          "2012": "FY14",
+          "2013": "FY15",
+          "2014": "FY16",
+          "2015": "FY17",
+          "2016": "FY18",
+          "2017": "FY19",
+          "2018": "FY20",
+          "2019": "FY21",
+          "2020": "FY22",
+          "2021": "FY23",
+          "2022": "FY24",
+          "2023": "FY25",
+          "2024": "FY26",
+          "2025": "FY27"
+        },
+        "codes": [
+          "..",
+          "H",
+          "L",
+          "LM",
+          "LM*",
+          "UM"
+        ],
+        "code_counts": {
+          "H": 2454,
+          "LM": 2138,
+          "L": 1780,
+          "UM": 1716,
+          "..": 481,
+          "<blank>": 126,
+          "LM*": 2
+        },
+        "blank_cells": 126,
+        "unclassified_marker_cells": 481,
+        "duplicate_economy_codes": 0,
+        "annotated_code_cells": [
+          {
+            "country_code": "YEM",
+            "gni_reference_year": 1987,
+            "fiscal_year": "FY89",
+            "source_value": "LM*"
+          },
+          {
+            "country_code": "YEM",
+            "gni_reference_year": 1988,
+            "fiscal_year": "FY90",
+            "source_value": "LM*"
+          }
+        ],
+        "source_notes": [
+          [
+            "* At this time, there were Yemen, PDR (L) and Yemen, Arab Rep. (LM); combined they would have been LM."
+          ],
+          [
+            "Note: Income classifications are set each year on July 1 for all World Bank member economies, and all other economies with populations of more than 30,000. These official analytical classifications are fixed during the World Bank's fiscal year (ending on June 30), thus economies remain in the categories in which they are classified irrespective of any revisions to their per capita income data. The historical classifications shown are as published on July 1 of each fiscal year."
+          ]
+        ],
+        "bulgaria_by_gni_reference_year": {
+          "2000": "LM",
+          "2001": "LM",
+          "2002": "LM",
+          "2003": "LM",
+          "2004": "LM",
+          "2005": "LM",
+          "2006": "UM",
+          "2007": "UM",
+          "2008": "UM",
+          "2009": "UM",
+          "2010": "UM",
+          "2011": "UM",
+          "2012": "UM",
+          "2013": "UM",
+          "2014": "UM",
+          "2015": "UM",
+          "2016": "UM",
+          "2017": "UM",
+          "2018": "UM",
+          "2019": "UM",
+          "2020": "UM",
+          "2021": "UM",
+          "2022": "UM",
+          "2023": "H"
+        },
+        "warning": "Physical dimensions include formatted empty cells. The Parameters sheet may be stale; inspect the history's own year headers."
+      }
+    }
+  },
+  "overlap": {
+    "period": "2000–2023",
+    "gdp_candidate_keys": 5208,
+    "life_candidate_keys": 5664,
+    "potential_common_keys": 5160,
+    "common_nonmissing_keys": 4705,
+    "common_nonmissing_2023": 196,
+    "gdp_only_codes": [
+      "CHI",
+      "XKX"
+    ],
+    "life_only_codes": [
+      "AIA",
+      "BES",
+      "BLM",
+      "COK",
+      "ESH",
+      "FLK",
+      "GGY",
+      "GLP",
+      "GUF",
+      "JEY",
+      "MSR",
+      "MTQ",
+      "MYT",
+      "NIU",
+      "REU",
+      "SHN",
+      "SPM",
+      "TKL",
+      "TWN",
+      "VAT",
+      "WLF"
+    ],
+    "method": "Exact unchanged three-letter codes; WB aggregates excluded for this diagnostic only. No country mappings, filtering of saved sources, or analytical merge."
+  },
+  "retrievals": {
+    "gdp": [
+      "2026-12-06T13:31:12+00:00"
+    ],
+    "countries": [
+      "2026-12-06T13:31:12+00:00"
+    ],
+    "indicator": [
+      "2026-12-06T13:31:13+00:00"
+    ],
+    "life_expectancy": [
+      "2026-12-06T13:37:52+00:00"
+    ],
+    "life_metadata": [
+      "2026-12-06T13:31:13+00:00"
+    ],
+    "classification_page": [
+      "2026-12-06T13:31:14+00:00"
+    ],
+    "income_history": [
+      "2026-12-06T13:31:18+00:00"
+    ],
+    "life_source_metadata": [
+      "2026-12-06T13:52:23+00:00"
+    ]
+  }
+}
