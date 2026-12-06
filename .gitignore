@@ -1,0 +1,11 @@
+.venv/
+.python/
+.cache/
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
+*.py[cod]
+data/raw/*/*
+!data/raw/*/.gitkeep
+notebooks/*.executed.ipynb
+reports/execution/
