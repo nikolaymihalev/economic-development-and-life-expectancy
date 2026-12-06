@@ -22,7 +22,22 @@ can revise historical data. If a valid file has no recorded provenance, it is
 preserved and the script requests an explicit refresh rather than inventing
 its retrieval history.
 
-`processed/` is intentionally empty in Stage 1. No final eligibility rules,
-country mappings, imputation, normalized tables or merged analysis files exist.
-The inspection report and schema dictionary are diagnostic outputs, not data
-preprocessing. Do not copy manually altered files into `raw/`.
+`processed/` now contains four independent Stage 2 CSVs and a processed manifest:
+`gdp_clean.csv`, `life_expectancy_clean.csv`, `income_groups_clean.csv` and
+`country_metadata_clean.csv`. Run `python scripts/clean_data.py` using the frozen
+snapshot; it performs no network access and changes no raw provenance. All
+processed exports/manifests and full cleaned quality reports remain locally
+generated and ignored by Git pending workbook-specific redistribution review.
+
+`reference/country_code_mapping.csv` is the tracked reviewed identity/eligibility
+registry, not an indicator dataset. It preserves source identities, documents
+Kosovo's supported project code XKX and keeps CHI/GGY/JEY separate. Missing values
+and legitimate extremes are retained; review-only source-value flags are in the
+cleaned report. See [methodology](../docs/data_cleaning_methodology.md).
+
+The processed manifest records configuration, implementation/registry/source
+hashes, schemas, dimensions and output hashes. Its verifier detects stale or
+mixed generations. Re-running the same pipeline produces identical CSV bytes;
+processing timestamps may change. The full audit counts absent records separately
+from explicit nulls. No imputation, synthetic records or final analytical merge
+has been performed. Do not copy manually altered files into `raw/` or `processed/`.

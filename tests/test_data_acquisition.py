@@ -1,8 +1,3 @@
-"""Network-independent tests for source integrity and failure behavior.
-
-Small synthetic responses below are labeled test fixtures, never project data.
-"""
-
 import json
 from pathlib import Path
 from unittest.mock import Mock

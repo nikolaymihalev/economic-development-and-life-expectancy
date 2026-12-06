@@ -97,3 +97,65 @@ Observed year headers: [1987, 2025]; codes: `['..', 'H', 'L', 'LM', 'LM*', 'UM']
 | region | category | Geographical classification with vintage documented |
 
 No mapping, filtering, type conversion or schema above has been saved as an analytical dataset.
+
+## Stage 2 processed source schemas
+
+Generated from validated output tables by scripts/clean_data.py. These are independent source tables; the final analytical merge does not yet exist. Full CSVs and manifests are generated locally and ignored by Git. Re-run cleaning after changing inputs or code.
+
+### gdp_clean.csv
+
+Observed shape: 5208 rows × 7 columns. Key: (country_code, year).
+
+| Field | Dtype | Meaning / unit | Missing behavior |
+| --- | --- | --- | --- |
+| country_code | string | Project identifier, not a universal ISO guarantee | 0 nulls observed; no imputation |
+| country | string | Canonical English display label selected by reviewed source identifiers | 0 nulls observed; no imputation |
+| year | int64 | Analytical calendar year, 2000–2023 | 0 nulls observed; no imputation |
+| gdp_per_capita_ppp | float64 | Constant 2021 international dollars/person; source precision preserved | 487 nulls observed; no imputation |
+| source_country_code | string | Original WB/OWID/workbook source identifier, preserved | 0 nulls observed; no imputation |
+| source_country_name | string | Original source economy label, preserved | 0 nulls observed; no imputation |
+| source_country_id | string | Original WB two-character API identifier; literal NA is Namibia | 0 nulls observed; no imputation |
+
+### life_expectancy_clean.csv
+
+Observed shape: 5688 rows × 6 columns. Key: (country_code, year).
+
+| Field | Dtype | Meaning / unit | Missing behavior |
+| --- | --- | --- | --- |
+| country_code | string | Project identifier, not a universal ISO guarantee | 0 nulls observed; no imputation |
+| country | string | Canonical English display label selected by reviewed source identifiers | 0 nulls observed; no imputation |
+| year | int64 | Analytical calendar year, 2000–2023 | 0 nulls observed; no imputation |
+| life_expectancy | float64 | Period years at birth, both sexes, historical estimates | 0 nulls observed; no imputation |
+| source_country_code | string | Original WB/OWID/workbook source identifier, preserved | 0 nulls observed; no imputation |
+| source_country_name | string | Original source economy label, preserved | 0 nulls observed; no imputation |
+
+### income_groups_clean.csv
+
+Observed shape: 5376 rows × 9 columns. Key: (country_code, year).
+
+| Field | Dtype | Meaning / unit | Missing behavior |
+| --- | --- | --- | --- |
+| country_code | string | Project identifier, not a universal ISO guarantee | 0 nulls observed; no imputation |
+| country | string | Canonical English display label selected by reviewed source identifiers | 0 nulls observed; no imputation |
+| year | int64 | Analytical calendar year, 2000–2023 | 0 nulls observed; no imputation |
+| income_group | string | Historical Atlas-GNI income category; null remains unclassified | 254 nulls observed; no imputation |
+| fiscal_year | string | Original WB FY label; FY(t+1) for observation year t | 0 nulls observed; no imputation |
+| gni_reference_year | int64 | Actual workbook GNI calendar-year header, normally t−1 | 0 nulls observed; no imputation |
+| income_group_raw | string | Original source code/annotation; '..' retained; blank cells null | 117 nulls observed; no imputation |
+| source_country_code | string | Original WB/OWID/workbook source identifier, preserved | 0 nulls observed; no imputation |
+| source_country_name | string | Original source economy label, preserved | 0 nulls observed; no imputation |
+
+### country_metadata_clean.csv
+
+Observed shape: 217 rows × 6 columns. Key: country_code.
+
+| Field | Dtype | Meaning / unit | Missing behavior |
+| --- | --- | --- | --- |
+| country_code | string | Project identifier, not a universal ISO guarantee | 0 nulls observed; no imputation |
+| country | string | Canonical English display label selected by reviewed source identifiers | 0 nulls observed; no imputation |
+| region | string | Current WB region label, trimmed; not a historical geography panel | 0 nulls observed; no imputation |
+| source_country_code | string | Original WB/OWID/workbook source identifier, preserved | 0 nulls observed; no imputation |
+| source_country_name | string | Original source economy label, preserved | 0 nulls observed; no imputation |
+| metadata_vintage | string | Actual UTC retrieval time of current WB country metadata | 0 nulls observed; no imputation |
+
+Source identifiers and names are audit fields, not alternative join keys. Nullable strings are preserved during CSV reading with keep_default_na=False and na_values=['']; the literal WB identifier NA must not become missing. Former-source codes (including YUGf) remain distinct and require historical eligibility review at Stage 3.

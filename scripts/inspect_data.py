@@ -1,5 +1,3 @@
-"""Inspect raw sources independently; never create a cleaned or merged dataset."""
-
 from __future__ import annotations
 
 import json
@@ -729,6 +727,9 @@ FIELD_DETAILS = {
 
 
 def write_dictionary(result: dict, path: Path) -> None:
+    marker = "\n## Stage 2 processed source schemas\n"
+    previous = path.read_text(encoding="utf-8") if path.exists() else ""
+    _, found, processed_section = previous.partition(marker)
     lines = [
         "# Data dictionary",
         "",
@@ -894,7 +895,9 @@ def write_dictionary(result: dict, path: Path) -> None:
         "as an analytical dataset.",
         "",
     ]
-    path.write_text("\n".join(lines), encoding="utf-8")
+    # Raw reinspection must not erase the separately generated Stage 2 schema.
+    suffix = marker + processed_section if found else ""
+    path.write_text("\n".join(lines) + suffix, encoding="utf-8")
 
 
 def main() -> None:

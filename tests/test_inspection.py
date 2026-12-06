@@ -1,5 +1,3 @@
-"""Ensure independent inspection retains nulls and excludes blank-code aggregates."""
-
 import pandas as pd
 
 from scripts.inspect_data import frame_summary, key_overlap

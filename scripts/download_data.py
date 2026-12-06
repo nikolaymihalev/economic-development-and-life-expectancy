@@ -1,9 +1,3 @@
-"""Download immutable source responses and record verifiable provenance.
-
-Run without arguments to reuse checksum-verified files, or with --force to
-explicitly refresh them. A failed refresh never replaces the previous dataset.
-"""
-
 from __future__ import annotations
 
 import argparse

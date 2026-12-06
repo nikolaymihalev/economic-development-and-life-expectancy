@@ -172,6 +172,12 @@ that captures contemporaneous GNI but uses a classification published later.
 Stage 2 must explicitly adopt and validate a convention and consider sensitivity
 to the alternative. Current API income groups must never substitute for history.
 
+**Stage 2 update:** the year-end FY(t+1) convention is now implemented and
+validated in `scripts/clean_data.py`. The proposal above records the Stage 1
+decision history. The actual FY24 / reference GNI year 2022 cell supplies
+Bulgaria's 2023 Upper-middle income assignment. Alternative alignments remain
+future sensitivity work; see `docs/data_cleaning_methodology.md`.
+
 **Version/license:** live official workbook, no stable release identifier is
 asserted; its checksum, source link and historical headers identify this
 snapshot. A workbook-specific redistribution license was not established, so
