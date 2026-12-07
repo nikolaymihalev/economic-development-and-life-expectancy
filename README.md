@@ -4,9 +4,11 @@
 
 This project investigates the relationship between national economic resources
 and population health using country-year observations for 2000–2023. It provides
-reproducible acquisition, cleaning, integration and validation of economic and
-demographic data, together with a documented analytical sample. Statistical
-associations and model estimates are not reported in the existing notebook.
+reproducible acquisition, cleaning, integration, validation and descriptive
+exploration of economic and demographic data. The notebook reports distribution
+diagnostics, income-group and regional summaries, annual trends, matched endpoint
+changes, unusual observations and Bulgaria comparisons. Inferential tests,
+correlation coefficients and fitted models are not reported.
 
 GDP per capita adjusted for purchasing power parity (PPP), in constant 2021
 international dollars, measures economic output per person while accounting for
@@ -92,14 +94,24 @@ deterministic. Detailed decisions and evidence are in the
 [cleaning methodology](docs/data_cleaning_methodology.md) and
 [integration methodology](docs/data_merging_methodology.md).
 
+Exploration uses the 2023 cross-section for between-economy descriptions and
+the panel for annual summaries with changing-coverage warnings. Sample variance
+uses `ddof=1`; quartiles use linear interpolation. Corrected skewness and excess
+kurtosis, Freedman–Diaconis histograms and 1.5-IQR candidate fences have explicit
+definitions. A one-to-one code join compares 185 economies eligible in both
+2000 and 2023. Limited descriptive scenarios omit direct life-review records
+or separately admit unresolved FRA/PSE observations, preserving the primary
+sample. Mathematical verification and interpretations appear in the
+[academic notebook](notebooks/analysis.ipynb).
+
 ## Project Structure
 
 ```text
 data/raw/manifest.json      Original-response provenance; source files stored locally
 data/reference/            Reviewed identity, geography and source-value registers
 data/processed/            Generated CSVs and processing manifests
-notebooks/analysis.ipynb    Academic narrative and executed validation
-scripts/                   Acquisition, inspection, cleaning and integration
+notebooks/analysis.ipynb    Academic narrative, validation and descriptive exploration
+scripts/                   Acquisition, cleaning, integration and descriptive helpers
 tests/                     Automated checks
 docs/                      Sources, schemas and methodology
 reports/                   Locally generated quality audits and execution artifacts
@@ -111,8 +123,9 @@ self_assessment.md         Assessment criteria and academic acknowledgment
 
 Python 3.12, pandas, NumPy, requests, openpyxl, Jupyter, nbformat, nbconvert and
 pytest support the implemented data workflow. The dependency files also include
-matplotlib, seaborn, SciPy and statsmodels; the notebook does not report
-statistical graphics, inference or fitted models.
+matplotlib, seaborn, SciPy and statsmodels. Matplotlib produces exploratory
+diagnostics and SciPy cross-checks moment estimators in tests. No inference or
+fitted model is implemented.
 
 ## Installation
 
@@ -162,7 +175,9 @@ Cleaning and integration are offline and verify frozen input hashes. Existing
 verified cleaned inputs can be reused directly by the merger. A checksum
 failure requires explicit recovery. Select the project's Python kernel; the
 notebook loads local files from either the root or `notebooks/` and makes no live
-requests. For headless execution:
+requests. It regenerates six diagnostic PNGs under `figures/eda/`; these local
+files are ignored, and figures are also embedded in the executed notebook.
+For headless execution:
 
 ```bash
 python -c "from pathlib import Path; Path('reports/execution').mkdir(parents=True, exist_ok=True)"
@@ -181,8 +196,9 @@ Missingness and conservative geographic restrictions affect sample composition.
 FRA/PSE coverage questions and specified transition intervals remain unresolved
 in the audit. Unusual life expectancy estimates are retained with review flags;
 agreement with FRED/World Bank may share UN origins and is not independent
-demographic validation. Alternative income timing and flagged-value selections
-are sensitivity dimensions, not completed analyses.
+demographic validation. Limited descriptive sensitivity summaries quantify selected flagged-value and
+geography choices. Alternative income timing and broader sensitivity questions
+remain unexamined; small net differences do not establish robustness.
 
 Current regions are not historical geography. National means conceal inequality,
 GDP omits dimensions of development, and period life expectancy involves
