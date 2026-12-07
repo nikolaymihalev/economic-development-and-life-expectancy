@@ -1,3 +1,5 @@
+"""Offline data transformations; independently clean sources, never merge indicators."""
+
 from __future__ import annotations
 
 import json
@@ -83,11 +85,11 @@ def require_columns(frame: pd.DataFrame, columns: list[str]) -> None:
 
 
 def verify_raw_snapshot(raw: Path = RAW) -> dict:
-    """Reuse Stage 1 validators without writing provenance or requesting network."""
+    """Reuse acquisition validators without writing provenance or requesting network."""
     manifest_path = raw / "manifest.json"
     if not manifest_path.is_file():
         raise CleaningError(
-            f"Missing {manifest_path}; restore the Stage 1 snapshot."
+            f"Missing {manifest_path}; restore the original snapshot."
         )
     manifest = json.loads(manifest_path.read_bytes())
     files = {}

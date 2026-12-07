@@ -1,47 +1,122 @@
 # The Relationship Between Economic Development and Life Expectancy: A Global Statistical Analysis
 
-## Overview and objectives
+## Overview
 
-This project will examine how national economic resources relate to population
-health using country-year observations for 2000–2023. Economic development is
-represented by GDP per capita adjusted for purchasing power parity (PPP), in
-constant 2021 international dollars. Health is represented by period life
-expectancy at birth for both sexes, in years. GDP is a limited proxy for
-development, and statistical association cannot establish causation.
+This project investigates the relationship between national economic resources
+and population health using country-year observations for 2000–2023. It provides
+reproducible acquisition, cleaning, integration and validation of economic and
+demographic data, together with a documented analytical sample. Statistical
+associations and model estimates are not reported in the existing notebook.
 
-The planned research questions concern positive association, differences between
-historical income groups, diminishing returns (the Preston Curve), changes
-between 2000 and 2023, countries with unusual outcomes, and Bulgaria's position.
-The proposed cross-sectional reference year is 2023, subject to data completeness.
+GDP per capita adjusted for purchasing power parity (PPP), in constant 2021
+international dollars, measures economic output per person while accounting for
+price-level differences. It is a proxy for development, not a complete measure
+of living standards. Period life expectancy at birth summarizes how long a
+newborn would live under the period's age-specific mortality rates; it does not
+predict the realized lifespan of a birth cohort.
 
-[the notebook](notebooks/analysis.ipynb),
-[cleaning methodology](docs/data_cleaning_methodology.md) and
-[Stage 2 handoff](reports/stage2_implementation.md).
+## Research Objectives
 
-## Sources and acknowledgments
+The research framework relates economic resources to longevity, distinguishes
+historical income classifications from GDP, and makes data coverage, geographic
+comparability and sample selection explicit. The mathematical motivation is the
+Preston Curve, which suggests examining a positive association with diminishing
+returns without assuming that this shape holds in the selected data.
 
-| Role | Publisher / distributor | Indicator |
+## Research Questions
+
+1. Is GDP per capita positively associated with life expectancy?
+2. Does average life expectancy differ between historical income groups?
+3. Are life expectancy differences smaller at higher GDP levels?
+4. How does the relationship differ between 2000 and 2023?
+5. Which economies have unusual life expectancy relative to economic resources?
+6. How does Bulgaria compare with other countries and economies?
+
+## Data Sources
+
+| Role | Publisher / distributor | Measure |
 | --- | --- | --- |
 | Primary economic data | [World Bank WDI](https://data.worldbank.org/indicator/NY.GDP.PCAP.PP.KD) | `NY.GDP.PCAP.PP.KD`, constant 2021 international dollars/person |
-| Primary demographic data | [UN DESA Population Division WPP 2024](https://population.un.org/wpp/), [distributed by OWID](https://ourworldindata.org/grapher/life-expectancy-unwpp) | Life expectancy at birth, both sexes, historical estimates, years |
-| Supplementary classification | [World Bank historical income classifications](https://datahelpdesk.worldbank.org/knowledgebase/articles/906519-world-bank-country-and-lending-groups) | Historical Atlas-GNI income groups |
+| Primary demographic data | [UN DESA Population Division, WPP 2024](https://population.un.org/wpp/), [distributed by OWID](https://ourworldindata.org/grapher/life-expectancy-unwpp) | Period life expectancy at birth, both sexes, years |
+| Supplementary classification | [World Bank historical income classifications](https://datahelpdesk.worldbank.org/knowledgebase/articles/906519-world-bank-country-and-lending-groups) | Income groups based on Atlas-method GNI per capita |
 
 World Bank and the United Nations are the two independent primary publishing
-organizations. OWID is the demographic distributor, and the income workbook
-does not constitute another independent organization. Attribution, source
-versions, licensing distinctions, retrieval times and manual instructions are
-in [data sources](docs/data_sources.md). Raw responses are stored locally and
-excluded from Git; the acquisition manifest is tracked.
+organizations. OWID processes and distributes the UN series. Income groups are
+supplementary World Bank data and are not another independent primary source.
+[Source documentation](docs/data_sources.md) records attribution, versions,
+licenses and actual retrieval times for the December 6, 2026 snapshot.
 
-## Environment and installation
+## Dataset Description
 
-Use **Python 3.12**. The verified environment uses Python 3.12.16.
-`requirements.txt` describes the intended dependency ranges;
-`requirements-lock.txt` records the exact packages used on Windows. The lock
-includes Windows-specific packages, so macOS/Linux users should install the
-portable requirements file and record their own resolved environment.
+The 2000–2023 window spans 24 years and supports comparisons over time within
+the historical-estimate period of the selected UN release. The primary
+cross-sectional reference year, 2023, is its latest historical year. Geographic
+and completeness rules yield 195 eligible economies in that year.
 
-Windows PowerShell, from the repository root:
+| Locally generated dataset | Rows | Columns | Purpose |
+| --- | ---: | ---: | --- |
+| `gdp_clean.csv` | 5,208 | 7 | Independent economic observations |
+| `life_expectancy_clean.csv` | 5,688 | 6 | Independent demographic observations |
+| `income_groups_clean.csv` | 5,376 | 9 | Historical classifications aligned to observation years |
+| `country_metadata_clean.csv` | 217 | 6 | Current metadata with retrieval vintage |
+| `merged_dataset.csv` | 5,712 | 43 | Full primary-key union for audit, 238 economies |
+| `analysis_panel.csv` | 4,634 | 43 | Eligible indicator pairs, 197 economies, 2000–2023 |
+| `analysis_2023.csv` | 195 | 43 | One eligible observation per economy in 2023 |
+| `unmatched_keys.csv` | 2,981 | 5 | Source-presence, missingness and exclusion audit |
+
+Key fields are `country_code`, `country`, `year`, `gdp_per_capita_ppp`,
+`life_expectancy`, historical `income_group`, and `log_gdp`. Source identifiers,
+classification timing, current metadata vintage, review flags and eligibility
+fields preserve the audit trail. See the [data dictionary](docs/data_dictionary.md).
+
+## Methodology
+
+Cleaning verifies the original bytes and manifest, removes reviewed aggregates,
+normalizes schemas and preserves missing values and legitimate extremes. A
+reviewed registry harmonizes Kosovo's alias to project code `XKX`; Channel
+Islands, Jersey and Guernsey remain separate. Historical income for year t uses
+the actual FY(t+1) header, the classification in effect at year-end. Bulgaria's
+2023 classification is FY24, reference GNI year 2022, Upper-middle income.
+
+Integration uses a one-to-one country/year outer join for the two primary
+indicators, a one-to-one left join for historical income, and a many-to-one
+country-code join for current metadata. Primary eligibility requires both valid
+indicators and reviewed geographic compatibility. Missing income or current
+metadata does not exclude an otherwise eligible pair; income-group comparisons
+have a separate completeness mask. The natural logarithm of positive GDP is
+retained alongside the original dollar measure. No imputation is performed.
+
+Schemas, keys, row reconciliation, source presence, classifications and output
+hashes are validated before local file replacement. CSV serialization is
+deterministic. Detailed decisions and evidence are in the
+[cleaning methodology](docs/data_cleaning_methodology.md) and
+[integration methodology](docs/data_merging_methodology.md).
+
+## Project Structure
+
+```text
+data/raw/manifest.json      Original-response provenance; source files stored locally
+data/reference/            Reviewed identity, geography and source-value registers
+data/processed/            Generated CSVs and processing manifests
+notebooks/analysis.ipynb    Academic narrative and executed validation
+scripts/                   Acquisition, inspection, cleaning and integration
+tests/                     Automated checks
+docs/                      Sources, schemas and methodology
+reports/                   Locally generated quality audits and execution artifacts
+figures/                   Figure directory
+self_assessment.md         Assessment criteria and academic acknowledgment
+```
+
+## Technologies
+
+Python 3.12, pandas, NumPy, requests, openpyxl, Jupyter, nbformat, nbconvert and
+pytest support the implemented data workflow. The dependency files also include
+matplotlib, seaborn, SciPy and statsmodels; the notebook does not report
+statistical graphics, inference or fitted models.
+
+## Installation
+
+From the repository root in Windows PowerShell:
 
 ```powershell
 py -3.12 -m venv .venv
@@ -49,11 +124,9 @@ py -3.12 -m venv .venv
 python -m pip install -r requirements-lock.txt
 ```
 
-If the Python launcher is unavailable, replace `py -3.12` with your Python 3.12
-executable. Activation is optional: `.\.venv\Scripts\python.exe` works directly.
-In this workspace, an ignored local Python installation is under `.python/`.
-
-macOS/Linux:
+The verified environment is Python 3.12.16. Replace `py -3.12` with a Python 3.12
+executable if needed. The lockfile records the Windows environment, including
+platform-specific packages. For macOS/Linux, use the portable requirements:
 
 ```bash
 python3.12 -m venv .venv
@@ -61,122 +134,69 @@ source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
 
-The stack is pandas, NumPy, matplotlib, seaborn, SciPy, statsmodels, requests,
-openpyxl, Jupyter, ipykernel, nbformat, nbconvert and pytest. Statistical and
-plotting libraries are reserved for later stages; Stage 1 does not fit models.
+## Running the Project
 
-## Reproduce acquisition and inspection
-
-With the virtual environment active:
+With the environment active, acquire or reuse manifest-verified original files:
 
 ```bash
 python scripts/download_data.py
 python scripts/inspect_data.py
-python -m pytest -q
 ```
 
-The downloader uses explicit timeouts, two limited transport retries and
-source-schema validation. Each original API page is preserved without
-reserializing it. Default execution reuses manifest-verified local responses;
-it does not alter their retrieval timestamps. To deliberately refresh:
+Default acquisition reuses verified local responses without changing their
+retrieval times. `python scripts/download_data.py --force` explicitly refreshes
+the snapshot and may obtain revised historical values. Retain the original
+snapshot for exact vintage reproduction. Manual access and provenance
+requirements are in the [source documentation](docs/data_sources.md#manual-download-and-network-blockers).
+
+Create the cleaned and integrated datasets locally, then run the checks:
 
 ```bash
-python scripts/download_data.py --force
-```
-
-Refresh can retrieve revised source values. Preserve a copy of the old raw
-snapshot if you need that exact vintage. A manifest records original UTC
-retrievals, requested/resolved URLs, filenames, byte counts and SHA-256 hashes.
-Do not invent a retrieval timestamp for manually downloaded files. Untracked,
-schema-valid local files are preserved until explicitly replaced with `--force`.
-Network failures are reported per source, saved to the manifest and return a
-nonzero exit code; other sources continue. See [manual steps](docs/data_sources.md#manual-download-and-network-blockers).
-
-The inspection writes the initial Markdown/JSON quality report and regenerates
-the raw schema dictionary while preserving the separately generated processed
-schema section. Raw files, nulls and aggregate records stay intact.
-
-## Reproduce Stage 2 offline
-
-With the frozen Stage 1 snapshot already available, run:
-
-```bash
-python scripts/inspect_data.py
 python scripts/clean_data.py
+python scripts/merge_data.py
 python -m pytest -q
-```
-
-Cleaning verifies every raw hash and the acquisition manifest before and after,
-without downloading or changing provenance. It removes reviewed aggregates,
-normalizes schemas and Kosovo's alias, preserves missing values/extremes, and
-reshapes historical income groups using FY(t+1), the year-end classification.
-2023 uses FY24 / reference GNI year 2022; Bulgaria is Upper-middle income in the
-preserved workbook. Original identifiers and classification cells remain auditable.
-
-Four independent CSVs, a processed manifest and full quality reports are generated
-locally. All CSVs are schema/key validated and sorted; repeated runs produce
-identical analytical bytes. The manifest includes source, configuration,
-implementation, registry and output hashes. `scripts/cleaning_report.py` provides
-`verify_processed_snapshot()` for safe local loading, including CSV parsing that
-preserves Namibia's literal WB identifier `NA`.
-
-Full processed exports, processed manifests and data-rich cleaned reports remain
-ignored by Git pending workbook-specific redistribution verification. They are
-recreated by the command above; a clean checkout does not contain them. The
-tracked registry contains reviewed identity/eligibility decisions. No analytical
-merge or imputation has been performed. See [the methodology](docs/data_cleaning_methodology.md).
-
-## Run the notebook
-
-After acquisition and cleaning, launch Jupyter using the project environment:
-
-```bash
 python -m jupyter notebook notebooks/analysis.ipynb
 ```
 
-Select the environment's Python kernel. The notebook finds the root when
-launched from either the repository root or `notebooks/`. It reads only local
-source files, verifies their hashes and displays real inspection results.
-Missing files raise an actionable error instead of showing invented outputs.
-
-For a reproducible headless execution (create the output directory first):
+Cleaning and integration are offline and verify frozen input hashes. Existing
+verified cleaned inputs can be reused directly by the merger. A checksum
+failure requires explicit recovery. Select the project's Python kernel; the
+notebook loads local files from either the root or `notebooks/` and makes no live
+requests. For headless execution:
 
 ```bash
 python -c "from pathlib import Path; Path('reports/execution').mkdir(parents=True, exist_ok=True)"
 python -m nbconvert --to notebook --execute notebooks/analysis.ipynb --output analysis.executed.ipynb --output-dir reports/execution --ExecutePreprocessor.timeout=180
 ```
 
-Execution artifacts and local Jupyter configuration are ignored by Git. The
-primary notebook includes verified Stage 1 and Stage 2 execution outputs.
+Raw downloads, generated datasets, processing manifests and full data-rich
+audits are stored locally under the source-specific redistribution policy.
+The tracked acquisition manifest and code support verified reproduction;
+publisher revisions can prevent recovery of the identical vintage from live
+endpoints. See [data storage and integrity](data/README.md).
 
-## Repository layout
+## Limitations
 
-```text
-.
-├── data/
-│   ├── raw/
-│   │   ├── world_bank/       # Original JSON, HTML and XLSX responses (ignored)
-│   │   ├── united_nations/   # Original OWID CSV and metadata (ignored)
-│   │   └── manifest.json    # Tracked acquisition provenance
-│   ├── reference/country_code_mapping.csv
-│   ├── processed/           # Four CSVs and manifest, generated locally (ignored)
-│   └── README.md
-├── notebooks/analysis.ipynb
-├── scripts/{download_data,inspect_data,clean_data,cleaning_report}.py
-├── tests/{test_data_acquisition,test_inspection,test_data_cleaning}.py
-├── docs/{data_sources,data_dictionary,data_cleaning_methodology,development_log}.md
-├── reports/
-│   ├── data_quality_initial.md
-│   ├── data_quality_initial.json
-│   ├── stage1_implementation.md
-│   ├── data_quality_cleaned.{md,json}  # Generated locally (ignored)
-│   └── stage2_implementation.md
-├── figures/.gitkeep
-├── AGENTS.md
-├── README.md
-├── requirements.txt
-├── requirements-lock.txt
-├── self_assessment.md
-├── .python-version
-└── .gitignore
-```
+Missingness and conservative geographic restrictions affect sample composition.
+FRA/PSE coverage questions and specified transition intervals remain unresolved
+in the audit. Unusual life expectancy estimates are retained with review flags;
+agreement with FRED/World Bank may share UN origins and is not independent
+demographic validation. Alternative income timing and flagged-value selections
+are sensitivity dimensions, not completed analyses.
+
+Current regions are not historical geography. National means conceal inequality,
+GDP omits dimensions of development, and period life expectancy involves
+demographic estimation. Repeated country observations are dependent. Unweighted
+country comparisons concern eligible economies, not population-weighted global
+or individual longevity. Association cannot establish causation.
+
+## References
+
+- World Bank, *World Development Indicators*, `NY.GDP.PCAP.PP.KD`;
+  UN DESA Population Division, *World Population Prospects 2024*, distributed by
+  OWID; and historical World Bank income classifications. Full citations and
+  access records are in [data sources](docs/data_sources.md).
+- Preston, S. H. (1975). *The changing relation between mortality and level of
+  economic development*. Population Studies, 29(2), 231–248.
+  [DOI](https://doi.org/10.1080/00324728.1975.10410201).
+- [Assessment criteria and acknowledgment](self_assessment.md).

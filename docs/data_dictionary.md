@@ -4,7 +4,7 @@ Generated from actual observed schemas by `scripts/inspect_data.py`. Raw files r
 
 ## Observed gdp schema
 
-| Source field | Proposed field | Observed dtype | Description | Unit | Missing behavior |
+| Source field | Interpreted field | Observed dtype | Description | Unit | Missing behavior |
 | --- | --- | --- | --- | --- | --- |
 | countryiso3code | country_code | object | WB three-letter economy/aggregate code | identifier | 0 nulls; 120 blank strings observed; preserve source gaps |
 | date | year | object | Calendar year, stored as a JSON string | year | 0 nulls; 0 blank strings observed; preserve source gaps |
@@ -19,7 +19,7 @@ Generated from actual observed schemas by `scripts/inspect_data.py`. Raw files r
 
 ## Observed countries schema
 
-| Source field | Proposed field | Observed dtype | Description | Unit | Missing behavior |
+| Source field | Interpreted field | Observed dtype | Description | Unit | Missing behavior |
 | --- | --- | --- | --- | --- | --- |
 | id | metadata only | object | Original countries metadata field `id` | source metadata | 0 nulls; 0 blank strings observed; preserve source gaps |
 | iso2Code | metadata only | object | Original countries metadata field `iso2Code` | source metadata | 0 nulls; 0 blank strings observed; preserve source gaps |
@@ -42,7 +42,7 @@ Generated from actual observed schemas by `scripts/inspect_data.py`. Raw files r
 
 ## Observed indicator schema
 
-| Source field | Proposed field | Observed dtype | Description | Unit | Missing behavior |
+| Source field | Interpreted field | Observed dtype | Description | Unit | Missing behavior |
 | --- | --- | --- | --- | --- | --- |
 | id | metadata only | object | Original indicator metadata field `id` | source metadata | 0 nulls; 0 blank strings observed; preserve source gaps |
 | name | metadata only | object | Original indicator metadata field `name` | source metadata | 0 nulls; 0 blank strings observed; preserve source gaps |
@@ -55,7 +55,7 @@ Generated from actual observed schemas by `scripts/inspect_data.py`. Raw files r
 
 ## Observed life_expectancy schema
 
-| Source field | Proposed field | Observed dtype | Description | Unit | Missing behavior |
+| Source field | Interpreted field | Observed dtype | Description | Unit | Missing behavior |
 | --- | --- | --- | --- | --- | --- |
 | Entity | country | object | OWID country, territory or regional entity | text | 0 nulls; 0 blank strings observed; preserve source gaps |
 | Code | country_code (review mapping) | object | OWID code; null and special codes possible | identifier | 370 nulls; 0 blank strings observed; preserve source gaps |
@@ -74,33 +74,33 @@ The HTML snapshot preserves the official page linking the historical workbook. T
 
 ## Observed income workbook schema
 
-| Physical source field | Proposed field | Type | Meaning / missing behavior |
+| Physical source field | Interpreted field | Type | Meaning / missing behavior |
 | --- | --- | --- | --- |
 | Country Analytical History!A7:A... | country_code | text | WB economy identifier; retain historical codes |
-| Country Analytical History!B7:B... | country | text | Economy label; no name normalization yet |
+| Country Analytical History!B7:B... | country | text | Original economy label, before canonical display-name mapping |
 | Row 5 from column C | classification_fiscal_year | text | FY labels; do not confuse with calendar year |
 | Row 6 from column C | gni_reference_year | integer | Underlying Atlas GNI calendar year |
-| Economy × year cells | income_group (future mapping) | text | L=Low; LM=Lower-middle; UM=Upper-middle; H=High; '..'=unclassified; LM*=annotated source code pending review; blanks preserved |
+| Economy × year cells | income_group_raw | text | L=Low; LM=Lower-middle; UM=Upper-middle; H=High; '..'=unclassified; LM*=annotated Yemen source code; see cleaning methodology; blanks preserved |
 
 Observed year headers: [1987, 2025]; codes: `['..', 'H', 'L', 'LM', 'LM*', 'UM']`. See the generated quality report for sheet dimensions, header previews and counts.
 
-## Proposed analytical schema — not created in Stage 1
+## Core analytical variables
 
-| Column | Intended type | Definition / unit |
+| Column | Conceptual type | Definition / unit |
 | --- | --- | --- |
 | country_code | string | Standardized country identifier after explicit compatibility review |
 | country | string | Country or economy name |
 | year | integer | Calendar observation year |
 | gdp_per_capita_ppp | float | Constant 2021 international dollars/person |
 | life_expectancy | float | Period life expectancy at birth, both sexes, years |
-| income_group | category | Historical Atlas-GNI income classification; year alignment pending |
+| income_group | category | Historical Atlas-GNI income classification; FY(t+1) year-end alignment |
 | region | category | Geographical classification with vintage documented |
 
-No mapping, filtering, type conversion or schema above has been saved as an analytical dataset.
+The following generated sections document the actual cleaned and integrated schemas.
 
-## Stage 2 processed source schemas
+## Cleaned source schemas
 
-Generated from validated output tables by scripts/clean_data.py. These are independent source tables; the final analytical merge does not yet exist. Full CSVs and manifests are generated locally and ignored by Git. Re-run cleaning after changing inputs or code.
+Generated from validated output tables by scripts/clean_data.py. These independent source tables supply the integration pipeline. Full CSVs and manifests are generated locally and ignored by Git. Re-run cleaning after changing inputs or code.
 
 ### gdp_clean.csv
 
@@ -158,4 +158,63 @@ Observed shape: 217 rows × 6 columns. Key: country_code.
 | source_country_name | string | Original source economy label, preserved | 0 nulls observed; no imputation |
 | metadata_vintage | string | Actual UTC retrieval time of current WB country metadata | 0 nulls observed; no imputation |
 
-Source identifiers and names are audit fields, not alternative join keys. Nullable strings are preserved during CSV reading with keep_default_na=False and na_values=['']; the literal WB identifier NA must not become missing. Former-source codes (including YUGf) remain distinct and require historical eligibility review at Stage 3.
+Source identifiers and names are audit fields, not alternative join keys. Nullable strings are preserved during CSV reading with keep_default_na=False and na_values=['']; the literal WB identifier NA must not become missing. Former-source codes (including YUGf) remain distinct and require historical eligibility review during integration.
+
+## Integrated analytical schemas
+
+Generated from validated integrated outputs. The audit retains the primary key union; the panel requires geography and both primary values; the 2023 table is a panel slice. No imputation or statistical analysis is implied. See data_merging_methodology.md.
+
+| Local output | Rows | Columns | Key |
+| --- | --- | --- | --- |
+| merged_dataset.csv | 5712 | 43 | (country_code, year) |
+| analysis_panel.csv | 4634 | 43 | (country_code, year) |
+| analysis_2023.csv | 195 | 43 | country_code (2023) |
+| unmatched_keys.csv | 2981 | 5 | (audit_category, country_code, year) |
+
+| Field | Dtype | Meaning / unit | Audit null count |
+| --- | --- | --- | --- |
+| country_code | string | Reviewed project identifier, not a universal ISO guarantee | 0 |
+| country | string | Canonical label checked across cleaned sources; names are not join keys | 0 |
+| year | int64 | Calendar observation label, 2000–2023; source timing limitations documented | 0 |
+| gdp_per_capita_ppp | float64 | Original GDP PPP, constant 2021 international dollars/person | 991 |
+| life_expectancy | float64 | Original both-sexes period life expectancy at birth, historical estimates, years | 24 |
+| log_gdp | float64 | Natural logarithm ln(GDP PPP), only for positive nonmissing original GDP | 991 |
+| income_group | string | Historical Atlas-GNI income group; null does not exclude primary pairs | 608 |
+| fiscal_year | string | Original FY(t+1) label for the December 31 classification | 456 |
+| gni_reference_year | Int64 | Actual workbook GNI reference year, normally t−1; nullable integer | 456 |
+| income_group_raw | string | Original income code; '..' and annotations preserved, blank cells null | 471 |
+| region_current | string | Current WB source region, not verified historical geography | 504 |
+| metadata_vintage | string | Actual UTC retrieval of current WB country metadata | 504 |
+| primary_merge_status | string | left_only / right_only / both, based on key presence, not value completeness | 0 |
+| gdp_source_country_code | string | Original source identifier/name retained with an unambiguous source prefix; GDP source id NA is Namibia | 504 |
+| gdp_source_country_name | string | Original source identifier/name retained with an unambiguous source prefix; GDP source id NA is Namibia | 504 |
+| gdp_source_country_id | string | Original source identifier/name retained with an unambiguous source prefix; GDP source id NA is Namibia | 504 |
+| life_source_country_code | string | Original source identifier/name retained with an unambiguous source prefix; GDP source id NA is Namibia | 24 |
+| life_source_country_name | string | Original source identifier/name retained with an unambiguous source prefix; GDP source id NA is Namibia | 24 |
+| income_source_country_code | string | Original source identifier/name retained with an unambiguous source prefix; GDP source id NA is Namibia | 456 |
+| income_source_country_name | string | Original source identifier/name retained with an unambiguous source prefix; GDP source id NA is Namibia | 456 |
+| metadata_source_country_code | string | Original source identifier/name retained with an unambiguous source prefix; GDP source id NA is Namibia | 504 |
+| metadata_source_country_name | string | Original source identifier/name retained with an unambiguous source prefix; GDP source id NA is Namibia | 504 |
+| geography_review_status | string | Compatible / compatible with limitations / incompatible / unresolved | 0 |
+| geography_review_issue | string | Evidence-linked geographic interval issue/rationale or declared default | 0 |
+| life_review_status | string | Saved review classification for a directly flagged key, otherwise null | 5697 |
+| life_review_concern | string | Survey allocation, shock-context or recovery event description | 5697 |
+| gdp_source_present | bool | Boolean source-record presence; separate from nonmissing value | 0 |
+| life_source_present | bool | Boolean source-record presence; separate from nonmissing value | 0 |
+| income_source_present | bool | Boolean source-record presence; separate from nonmissing value | 0 |
+| metadata_source_present | bool | Boolean source-record presence; separate from nonmissing value | 0 |
+| source_name_difference_flag | bool | Original GDP and life source labels differ; canonical names validated | 0 |
+| geography_eligible | bool | Geographic status is compatible or compatible with documented limitations | 0 |
+| life_expectancy_review_flag | bool | Direct key flagged by the preserved cleaning screen | 0 |
+| life_unusual_level_flag | bool | Review-only level below 20 or above 120 years; no replacement | 0 |
+| life_annual_change_flag | bool | Review-only consecutive-year absolute change above 10 years | 0 |
+| life_adjacent_year_flag | bool | Previous/next year of a direct flag, excluding directly flagged keys | 0 |
+| life_methodology_concern_flag | bool | Direct reviewed key retains an annual estimation/timing concern | 0 |
+| primary_pair_complete | bool | Both primary records present and both values nonmissing | 0 |
+| income_group_complete | bool | Income record present and historical classification nonmissing | 0 |
+| analysis_eligible | bool | Primary pair complete AND geography eligible; review flags do not independently exclude | 0 |
+| income_analysis_eligible | bool | Analysis eligible AND historical income group complete | 0 |
+| analysis_exclusion_reason | string | Disjoint first exclusion reason; null for an eligible row | 4634 |
+| analysis_exclusion_reasons | string | All overlapping exclusion reasons; do not sum across reasons | 4634 |
+
+unmatched_keys.csv contains audit_category, country_code, country, year and reason. A key may have several distinct audit categories; those overlapping categories are not disjoint removals. CSV readers use keep_default_na=False and na_values=[''] to preserve literal identifiers.

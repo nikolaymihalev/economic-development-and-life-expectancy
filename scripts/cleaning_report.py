@@ -1,3 +1,5 @@
+"""Computed cleaning audit, output validation and safe local publication."""
+
 from __future__ import annotations
 
 import io
@@ -265,7 +267,7 @@ def generate_cleaning_report(
         "configuration": cleaning.CONFIG,
         "raw_baseline_recomputed": baseline,
         "baseline_discrepancies": {
-            "income_workbook": "Stage 1 counted only three-uppercase-letter codes. Stage 2 preserves every named source row, including YUGf, without changing raw data.",
+            "income_workbook": "The initial inspection counted only three-uppercase-letter codes. Full workbook parsing preserves every named source row, including YUGf, without changing raw data.",
             "stage1_count": baseline["stage1_income_three_letter_rows"],
             "stage2_named_rows": audits["income_groups"][
                 "source_economy_rows"
@@ -348,7 +350,7 @@ def generate_cleaning_report(
 
 def report_markdown(report: dict) -> str:
     lines = [
-        "# Stage 2 data quality report",
+        "# Cleaned data quality report",
         "",
         f"Generated at {report['generated_at_utc']} by the offline cleaning pipeline.",
         "",
@@ -514,7 +516,7 @@ def report_markdown(report: dict) -> str:
         "",
         "Eligibility is source-specific: individually reported economies, territories and distinct historic source rows. It is not a sovereign-state restriction. A shared code is not proof of historical territorial equivalence.",
         "",
-        "CHI is not GGY or JEY. Former states are not mapped to successors. France/overseas coverage, PSE definitions and independence-era back-casting require Stage 3 review. Unmatched UN economies retain their independent observations.",
+        "CHI is not GGY or JEY. Former states are not mapped to successors. France/overseas coverage, PSE definitions and independence-era back-casting require period-specific geographic review. Unmatched UN economies retain their independent observations.",
         "",
         "Missing indicators, classifications, identifiers and absent source records are separate diagnostics. No absent rows were inserted. Selective missingness may bias future comparisons and is not assumed random.",
         "",
@@ -530,7 +532,9 @@ def report_markdown(report: dict) -> str:
 
 def processed_dictionary(tables: dict, base: str) -> str:
     """Append observed independent output schemas to the existing raw dictionary."""
-    marker = "\n## Stage 2 processed source schemas\n"
+    marker = "\n## Cleaned source schemas\n"
+    # Read dictionaries generated with the legacy heading as well.
+    base = base.replace("\n## Stage 2 processed source schemas\n", marker)
     raw_section = base.partition(marker)[0].rstrip()
     units = {
         "country_code": "Project identifier, not a universal ISO guarantee",
@@ -551,10 +555,10 @@ def processed_dictionary(tables: dict, base: str) -> str:
     lines = [
         raw_section,
         "",
-        "## Stage 2 processed source schemas",
+        "## Cleaned source schemas",
         "",
-        "Generated from validated output tables by scripts/clean_data.py. These are independent "
-        "source tables; the final analytical merge does not yet exist. Full CSVs and manifests "
+        "Generated from validated output tables by scripts/clean_data.py. These independent "
+        "source tables supply the integration pipeline. Full CSVs and manifests "
         "are generated locally and ignored by Git. Re-run cleaning after changing inputs or code.",
         "",
     ]
@@ -587,14 +591,14 @@ def processed_dictionary(tables: dict, base: str) -> str:
         "Source identifiers and names are audit fields, not alternative join keys. Nullable "
         "strings are preserved during CSV reading with keep_default_na=False and na_values=['']; "
         "the literal WB identifier NA must not become missing. Former-source codes (including "
-        "YUGf) remain distinct and require historical eligibility review at Stage 3.",
+        "YUGf) remain distinct and require historical eligibility review during integration.",
         "",
     ]
     return "\n".join(lines)
 
 
 def publish_files(payloads: dict[Path, bytes]) -> None:
-    """Stage complete files, replace in order, and roll back ordinary IO failures."""
+    """Replace complete temporary files and roll back ordinary IO failures."""
     previous = {
         path: path.read_bytes() if path.exists() else None for path in payloads
     }

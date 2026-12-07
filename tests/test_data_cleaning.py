@@ -1,4 +1,4 @@
-"""Stage 2 fixtures are synthetic test inputs, never analytical observations."""
+"""Cleaning fixtures are synthetic test inputs, never analytical observations."""
 
 from pathlib import Path
 from unittest.mock import Mock
@@ -18,7 +18,7 @@ def forbid_network(monkeypatch):
     monkeypatch.setattr(
         requests.Session,
         "request",
-        Mock(side_effect=AssertionError("Network forbidden in Stage 2 tests")),
+        Mock(side_effect=AssertionError("Network forbidden in cleaning tests")),
     )
 
 
