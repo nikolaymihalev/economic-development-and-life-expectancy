@@ -25,7 +25,11 @@ Supporting evidence includes the [source documentation](docs/data_sources.md),
 The notebook includes explicit descriptive formulas, manual verification,
 distribution diagnostics, group and historical summaries, matched endpoints,
 outlier and sensitivity descriptions, and Bulgaria comparisons. Tests validate
-calculation conventions and sample isolation. Inferential statistics, fitted
+calculation conventions and sample isolation. Attributed scientific figures use
+consistent category encodings, visible sample denominators, mean/median guides,
+matched changes, composition percentages and separate Bulgaria benchmarks.
+Plotted values, membership and percentages are checked against the verified data.
+Inferential statistics, fitted
 models and final scientific conclusions are not provided; assessment scores
 remain pending.
 

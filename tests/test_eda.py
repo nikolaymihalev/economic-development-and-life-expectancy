@@ -11,8 +11,11 @@ import requests
 from scipy import stats
 
 from scripts.eda import (
+    INCOME_MARKERS,
+    INCOME_PALETTE,
     descriptive_statistics,
     histogram_edges,
+    income_composition,
     matched_endpoints,
     midrank_percentile,
     tukey_fences,
@@ -214,3 +217,84 @@ def test_verified_real_snapshot_selection_sensitivity_and_preservation():
     assert bulgaria.income_group == "Upper-middle income"
     pd.testing.assert_frame_equal(panel, original)
     assert before == {p: hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}
+
+
+def test_composition_order_denominator_and_deterministic_inputs():
+    sample = pd.DataFrame(
+        {
+            "country_code": ["A", "B", "C", "D"],
+            "income_group": [
+                "Upper-middle income",
+                "Low income",
+                "High income",
+                "Upper-middle income",
+            ],
+            "analysis_eligible": [True] * 4,
+        }
+    )
+    original = sample.copy(deep=True)
+    result = income_composition(sample)
+    assert result.index.tolist() == [
+        "Low income",
+        "Lower-middle income",
+        "Upper-middle income",
+        "High income",
+    ]
+    assert result.economies.tolist() == [1, 0, 2, 1]
+    assert result.percent.tolist() == [25, 0, 50, 25]
+    assert result.percent.sum() == 100
+    pd.testing.assert_frame_equal(result, income_composition(sample.iloc[::-1]))
+    pd.testing.assert_frame_equal(sample, original)
+    assert list(INCOME_PALETTE) == list(INCOME_MARKERS) == result.index.tolist()
+    assert len(set(INCOME_PALETTE.values())) == len(set(INCOME_MARKERS.values())) == 4
+
+
+@pytest.mark.parametrize(
+    "problem", ["empty", "duplicate", "missing", "unknown", "ineligible"]
+)
+def test_incomplete_composition_is_not_silently_renormalized(problem):
+    sample = pd.DataFrame(
+        {
+            "country_code": ["A", "B"],
+            "income_group": ["Low income", "High income"],
+            "analysis_eligible": [True, True],
+        }
+    )
+    if problem == "empty":
+        sample = sample.iloc[:0]
+    elif problem == "duplicate":
+        sample.loc[1, "country_code"] = "A"
+    elif problem == "missing":
+        sample.loc[1, "income_group"] = None
+    elif problem == "unknown":
+        sample.loc[1, "income_group"] = "Unreviewed category"
+    else:
+        sample.loc[1, "analysis_eligible"] = False
+    with pytest.raises(ValueError):
+        income_composition(sample)
+
+
+def test_composition_and_boxplot_inputs_match_verified_cross_section():
+    from matplotlib.cbook import boxplot_stats
+
+    cross = verify_analytical_snapshot()["cross_section"]
+    original = cross.copy(deep=True)
+    composition = income_composition(cross)
+    assert composition.economies.sum() == len(cross)
+    assert composition.percent.sum() == pytest.approx(100)
+    for group, row in composition.iterrows():
+        members = cross.loc[cross.income_group.eq(group)]
+        assert row.economies == members.country_code.nunique()
+        assert row.percent == pytest.approx(100 * len(members) / len(cross))
+        actual = boxplot_stats(members.life_expectancy, whis=1.5)[0]
+        quartiles = members.life_expectancy.quantile(
+            [0.25, 0.5, 0.75], interpolation="linear"
+        )
+        np.testing.assert_allclose(
+            [actual["q1"], actual["med"], actual["q3"]], quartiles
+        )
+        fences = tukey_fences(members.life_expectancy)
+        inside = members.life_expectancy.between(fences.lower_fence, fences.upper_fence)
+        assert actual["whislo"] == members.loc[inside, "life_expectancy"].min()
+        assert actual["whishi"] == members.loc[inside, "life_expectancy"].max()
+    pd.testing.assert_frame_equal(cross, original)

@@ -104,6 +104,14 @@ or separately admit unresolved FRA/PSE observations, preserving the primary
 sample. Mathematical verification and interpretations appear in the
 [academic notebook](notebooks/analysis.ipynb).
 
+Scientific figures use consistent historical income-group colors and marker
+shapes, explicit mean/median guides, source notes and sample denominators.
+The visual comparisons include distributions and boxplots, raw/log GDP
+scatterplots, aligned annual summaries and coverage, matched life expectancy
+changes, an income-composition donut, and Bulgaria's trajectory with separate
+2023 median benchmarks. They describe economies rather than population shares;
+no fitted curves or significance annotations are added.
+
 ## Project Structure
 
 ```text
@@ -123,8 +131,8 @@ self_assessment.md         Assessment criteria and academic acknowledgment
 
 Python 3.12, pandas, NumPy, requests, openpyxl, Jupyter, nbformat, nbconvert and
 pytest support the implemented data workflow. The dependency files also include
-matplotlib, seaborn, SciPy and statsmodels. Matplotlib produces exploratory
-diagnostics and SciPy cross-checks moment estimators in tests. No inference or
+matplotlib, seaborn, SciPy and statsmodels. Matplotlib and Seaborn produce the
+scientific figures; SciPy cross-checks moment estimators in tests. No inference or
 fitted model is implemented.
 
 ## Installation
@@ -175,8 +183,8 @@ Cleaning and integration are offline and verify frozen input hashes. Existing
 verified cleaned inputs can be reused directly by the merger. A checksum
 failure requires explicit recovery. Select the project's Python kernel; the
 notebook loads local files from either the root or `notebooks/` and makes no live
-requests. It regenerates six diagnostic PNGs under `figures/eda/`; these local
-files are ignored, and figures are also embedded in the executed notebook.
+requests. It regenerates eight attributed PNGs at 200 DPI under `figures/eda/`;
+these local files are ignored, and figures are also embedded in the executed notebook.
 For headless execution:
 
 ```bash

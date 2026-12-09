@@ -5,6 +5,14 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 
+INCOME_PALETTE = {
+    "Low income": "#0072B2",
+    "Lower-middle income": "#009E73",
+    "Upper-middle income": "#E69F00",
+    "High income": "#CC79A7",
+}
+INCOME_MARKERS = dict(zip(INCOME_PALETTE, ["o", "s", "^", "D"]))
+
 
 def numeric_observations(values: pd.Series) -> pd.Series:
     """Retain finite numeric observations, omitting only explicit missing values."""
@@ -144,4 +152,57 @@ def midrank_percentile(values: pd.Series, value: float) -> float:
         100
         * ((observed < value).sum() + 0.5 * (observed == value).sum())
         / len(observed)
+    )
+
+
+def income_composition(frame: pd.DataFrame) -> pd.DataFrame:
+    """Count four complete historical groups using all unique eligible economies.
+
+    An incomplete classification cannot silently disappear from the denominator
+    of a four-group composition chart. Such a chart requires explicit review.
+    """
+    if frame.empty:
+        raise ValueError("Composition requires a nonempty economy cross-section")
+    if frame.country_code.isna().any() or frame.country_code.duplicated().any():
+        raise ValueError("Composition requires unique nonmissing economy codes")
+    if not frame.analysis_eligible.fillna(False).all():
+        raise ValueError("Composition requires primary-eligible economies")
+    if frame.income_group.isna().any():
+        raise ValueError("Four-group composition requires complete classifications")
+    if not frame.income_group.isin(INCOME_PALETTE).all():
+        raise ValueError("Composition contains an unrecognized income group")
+    counts = frame.income_group.value_counts().reindex(INCOME_PALETTE, fill_value=0)
+    result = counts.rename("economies").to_frame()
+    result["percent"] = result.economies / len(frame) * 100
+    result.index.name = "income_group"
+    return result
+
+
+def apply_visual_style() -> None:
+    """Apply a restrained Matplotlib/Seaborn theme without changing any data."""
+    import seaborn as sns
+
+    sns.set_theme(
+        style="whitegrid",
+        font="DejaVu Sans",
+        rc={
+            "figure.facecolor": "white",
+            "axes.facecolor": "white",
+            "axes.spines.top": False,
+            "axes.spines.right": False,
+            "axes.edgecolor": "#7b858b",
+            "axes.linewidth": 0.7,
+            "axes.titlesize": 12,
+            "axes.titleweight": "bold",
+            "axes.labelsize": 10,
+            "font.size": 10,
+            "xtick.labelsize": 9,
+            "ytick.labelsize": 9,
+            "legend.fontsize": 9,
+            "legend.frameon": False,
+            "grid.color": "#e4e8eb",
+            "grid.linewidth": 0.6,
+            "figure.dpi": 110,
+            "savefig.dpi": 200,
+        },
     )
