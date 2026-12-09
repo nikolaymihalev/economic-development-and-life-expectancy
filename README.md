@@ -7,8 +7,10 @@ and population health using country-year observations for 2000–2023. It provid
 reproducible acquisition, cleaning, integration, validation and descriptive
 exploration of economic and demographic data. The notebook reports distribution
 diagnostics, income-group and regional summaries, annual trends, matched endpoint
-changes, unusual observations and Bulgaria comparisons. Inferential tests,
-correlation coefficients and fitted models are not reported.
+changes, unusual observations and Bulgaria comparisons. Conditional model-based
+hypothesis tests, nominal confidence intervals and multiplicity-adjusted
+comparisons accompany explicit assumptions and sensitivity analyses.
+Correlation coefficients and fitted models are not reported.
 
 GDP per capita adjusted for purchasing power parity (PPP), in constant 2021
 international dollars, measures economic output per person while accounting for
@@ -112,14 +114,33 @@ changes, an income-composition donut, and Bulgaria's trajectory with separate
 2023 median benchmarks. They describe economies rather than population shares;
 no fitted curves or significance annotations are added.
 
+Statistical inference uses 195 eligible economies in 2023 and 185 code-matched
+2000/2023 endpoint pairs. Four principal tests form one Holm-adjusted family:
+High-versus-Low Welch t, four-group Welch ANOVA, exploratory income membership
+versus a 75-year life expectancy threshold, and paired endpoint t. Classical
+ANOVA is an educational comparison; median-centered Levene and Q-Q plots are
+diagnostics. Six pairwise Welch contrasts follow an adjusted omnibus rejection
+and use a separate six-comparison Holm family. Mean differences in years and
+Cramér's V accompany p-values; mean and contrast intervals are individual,
+nominal 95% intervals rather than simultaneous intervals. Manual calculations
+are checked against SciPy and statsmodels. Secondary source-review and
+FRA/PSE geography scenarios retain the original primary sample and apply Holm
+within each scenario's four tests, without adjustment across scenarios.
+
+The hypotheses follow EDA. Economy-level independence is unverified, the
+economies are not a probability sample of people, and conventional inference
+does not account for all regional dependence, selective coverage or demographic
+estimation uncertainty. Results are exploratory and conditional on the working
+models; they do not establish causal effects or population-weighted outcomes.
+
 ## Project Structure
 
 ```text
 data/raw/manifest.json      Original-response provenance; source files stored locally
 data/reference/            Reviewed identity, geography and source-value registers
 data/processed/            Generated CSVs and processing manifests
-notebooks/analysis.ipynb    Academic narrative, validation and descriptive exploration
-scripts/                   Acquisition, cleaning, integration and descriptive helpers
+notebooks/analysis.ipynb    Academic narrative, validation, exploration and inference
+scripts/                   Acquisition, preparation, descriptive and inference helpers
 tests/                     Automated checks
 docs/                      Sources, schemas and methodology
 reports/                   Locally generated quality audits and execution artifacts
@@ -132,8 +153,8 @@ self_assessment.md         Assessment criteria and academic acknowledgment
 Python 3.12, pandas, NumPy, requests, openpyxl, Jupyter, nbformat, nbconvert and
 pytest support the implemented data workflow. The dependency files also include
 matplotlib, seaborn, SciPy and statsmodels. Matplotlib and Seaborn produce the
-scientific figures; SciPy cross-checks moment estimators in tests. No inference or
-fitted model is implemented.
+scientific figures; SciPy and statsmodels supply the verified inferential APIs.
+No fitted model is implemented.
 
 ## Installation
 
@@ -185,6 +206,8 @@ failure requires explicit recovery. Select the project's Python kernel; the
 notebook loads local files from either the root or `notebooks/` and makes no live
 requests. It regenerates eight attributed PNGs at 200 DPI under `figures/eda/`;
 these local files are ignored, and figures are also embedded in the executed notebook.
+Three additional statistical figures (nominal mean intervals, Q-Q diagnostics
+and pairwise mean differences) are generated under ignored `figures/inference/`.
 For headless execution:
 
 ```bash
@@ -207,6 +230,9 @@ agreement with FRED/World Bank may share UN origins and is not independent
 demographic validation. Limited descriptive sensitivity summaries quantify selected flagged-value and
 geography choices. Alternative income timing and broader sensitivity questions
 remain unexamined; small net differences do not establish robustness.
+Limited inferential sensitivity comparisons do not constitute independent
+confirmation or establish equivalence. Nominal confidence intervals do not
+measure uncertainty in the published UN observations themselves.
 
 Current regions are not historical geography. National means conceal inequality,
 GDP omits dimensions of development, and period life expectancy involves

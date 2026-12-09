@@ -18,7 +18,7 @@ establish a completed-project grade.
 
 The [academic notebook](notebooks/analysis.ipynb) presents the research questions,
 mathematical motivation, source inspection, cleaning, validated integration
-and exploratory data analysis.
+and exploratory data analysis, followed by conditional model-based inference.
 Supporting evidence includes the [source documentation](docs/data_sources.md),
 [cleaning methodology](docs/data_cleaning_methodology.md),
 [integration methodology](docs/data_merging_methodology.md) and automated tests.
@@ -29,9 +29,17 @@ calculation conventions and sample isolation. Attributed scientific figures use
 consistent category encodings, visible sample denominators, mean/median guides,
 matched changes, composition percentages and separate Bulgaria benchmarks.
 Plotted values, membership and percentages are checked against the verified data.
-Inferential statistics, fitted
-models and final scientific conclusions are not provided; assessment scores
-remain pending.
+Visible formulas and library cross-checks cover Student t confidence intervals,
+Welch independent t and ANOVA, classical ANOVA decomposition, Pearson chi-square,
+Cramér's V, paired endpoint t and Holm correction. Four principal tests form one
+family; six gated pairwise comparisons have a separate follow-up correction.
+Nominal effect intervals, variance and Q-Q diagnostics, endpoint matching,
+source-review and geographic sensitivity comparisons are explicit. Tests cover
+invalid inputs, numerical agreement, sample isolation and unchanged analytical
+bytes. Three additional figures distinguish nominal intervals from simultaneous
+inference. Independence, selection, analysis after EDA and demographic uncertainty
+remain limitations. Fitted models and final scientific conclusions are not
+provided; assessment scores remain pending.
 
 ## AI assistance acknowledgment
 

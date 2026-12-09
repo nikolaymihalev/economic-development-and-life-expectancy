@@ -21,3 +21,4 @@ reports/stage*_implementation.md
 reports/data_quality_initial.*
 # Reproducibly generated scientific figures.
 figures/eda/
+figures/inference/
