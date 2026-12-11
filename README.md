@@ -10,7 +10,8 @@ diagnostics, income-group and regional summaries, annual trends, matched endpoin
 changes, unusual observations and Bulgaria comparisons. Conditional model-based
 hypothesis tests, nominal confidence intervals and multiplicity-adjusted
 comparisons accompany explicit assumptions and sensitivity analyses.
-Correlation coefficients and fitted models are not reported.
+Pearson and Spearman association, raw/log GDP regression, held-out errors,
+residual diagnostics and Bulgaria's model-relative outcomes extend the analysis.
 
 GDP per capita adjusted for purchasing power parity (PPP), in constant 2021
 international dollars, measures economic output per person while accounting for
@@ -112,7 +113,7 @@ The visual comparisons include distributions and boxplots, raw/log GDP
 scatterplots, aligned annual summaries and coverage, matched life expectancy
 changes, an income-composition donut, and Bulgaria's trajectory with separate
 2023 median benchmarks. They describe economies rather than population shares;
-no fitted curves or significance annotations are added.
+these exploratory figures retain their original descriptive presentation.
 
 Statistical inference uses 195 eligible economies in 2023 and 185 code-matched
 2000/2023 endpoint pairs. Four principal tests form one Holm-adjusted family:
@@ -132,6 +133,28 @@ economies are not a probability sample of people, and conventional inference
 does not account for all regional dependence, selective coverage or demographic
 estimation uncertainty. Results are exploratory and conditional on the working
 models; they do not establish causal effects or population-weighted outcomes.
+
+Correlation and regression use the same verified 195-economy 2023 sample.
+Pearson coefficients on raw/log GDP and average-rank Spearman are mathematically
+verified. A separate secondary three-test Holm family covers the two Pearson
+tests and one seeded Spearman random-pairing test; log Spearman is redundant.
+The randomization uses 19,999 permutations and reports its finite resolution.
+Both OLS specifications include an intercept: raw GDP is scaled to thousands
+of constant 2021 international dollars, while the natural logarithm uses the
+original dollar values. Coefficients, explained variation and year-scale errors
+are checked manually. Individual nominal HC3 t intervals are primary for
+coefficient uncertainty, with classical errors shown for comparison.
+
+Five-fold cross-validation uses shared economy-code folds and seed 20261209,
+with coefficients fitted only on training observations. Leave-one-current-region-out
+validation reports GDP extrapolations. Residual shape, studentized errors,
+leverage and Cook's distance inform the comparison; screening heuristics do not
+remove observations. The log-GDP model serves as the descriptive reference on
+the observed fit, validation and diagnostics, with neither model fully adequate.
+Derivative-based proportional GDP contrasts, common-membership 2000/2010/2023
+comparisons, Bulgaria's leave-one-out prediction and the documented source/geography
+alternatives remain conditional descriptions. Cross-sectional validation does
+not establish future forecasting accuracy or causal effects.
 
 ## Project Structure
 
@@ -154,7 +177,7 @@ Python 3.12, pandas, NumPy, requests, openpyxl, Jupyter, nbformat, nbconvert and
 pytest support the implemented data workflow. The dependency files also include
 matplotlib, seaborn, SciPy and statsmodels. Matplotlib and Seaborn produce the
 scientific figures; SciPy and statsmodels supply the verified inferential APIs.
-No fitted model is implemented.
+Simple OLS is implemented without additional modeling dependencies.
 
 ## Installation
 
@@ -208,6 +231,8 @@ requests. It regenerates eight attributed PNGs at 200 DPI under `figures/eda/`;
 these local files are ignored, and figures are also embedded in the executed notebook.
 Three additional statistical figures (nominal mean intervals, Q-Q diagnostics
 and pairwise mean differences) are generated under ignored `figures/inference/`.
+Four regression figures (fitted relationships, residuals, influence and selected
+model-relative outcomes) are generated under ignored `figures/regression/`.
 For headless execution:
 
 ```bash

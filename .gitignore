@@ -22,3 +22,4 @@ reports/data_quality_initial.*
 # Reproducibly generated scientific figures.
 figures/eda/
 figures/inference/
+figures/regression/

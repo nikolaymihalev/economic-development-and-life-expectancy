@@ -27,6 +27,7 @@ scripts/hypothesis_testing.py
 scripts/inspect_data.py
 scripts/merge_data.py
 scripts/merge_report.py
+scripts/regression_analysis.py
 self_assessment.md
 tests/test_data_acquisition.py
 tests/test_data_cleaning.py
@@ -34,3 +35,4 @@ tests/test_eda.py
 tests/test_hypothesis_testing.py
 tests/test_data_merging.py
 tests/test_inspection.py
+tests/test_regression_analysis.py

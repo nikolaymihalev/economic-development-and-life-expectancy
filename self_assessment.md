@@ -38,8 +38,15 @@ source-review and geographic sensitivity comparisons are explicit. Tests cover
 invalid inputs, numerical agreement, sample isolation and unchanged analytical
 bytes. Three additional figures distinguish nominal intervals from simultaneous
 inference. Independence, selection, analysis after EDA and demographic uncertainty
-remain limitations. Fitted models and final scientific conclusions are not
-provided; assessment scores remain pending.
+remain limitations. Correlation calculations, rank invariance, simple raw/log
+OLS coefficients, normal equations, fit metrics and HC3/influence formulas are
+verified. Shared reproducible cross-validation folds fit training data only;
+regional holdouts report extrapolations. Residual diagnostics, derivative-based
+log-model interpretations, common-membership historical comparisons, Bulgaria's
+leave-one-out prediction and documented sample alternatives accompany explicit
+observational and dependence limits. Four additional figures support those
+comparisons. Final scientific conclusions are not provided; assessment scores
+remain pending.
 
 ## AI assistance acknowledgment
 
