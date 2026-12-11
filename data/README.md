@@ -44,7 +44,7 @@ separately from explicit nulls. No imputation or synthetic records are
 introduced by cleaning. Do not copy manually altered files into `raw/` or
 `processed/`.
 
- ## Data integration and validation
+## Data integration and validation
 
 Run `python scripts/merge_data.py` offline after verifying the cleaned snapshot.
 `merged_dataset.csv` retains the full primary union; `analysis_panel.csv` and
@@ -65,3 +65,28 @@ The geographic and life review CSVs under `reference/` contain author-reviewed
 public identity/evidence decisions. They do not replace the two primary data
 series. Evidence and eligibility rationale are documented in [merging
 methodology](../docs/data_merging_methodology.md).
+
+## Exact snapshot and fresh-workflow reproduction
+
+The intended repository files do not contain raw indicator responses, the
+historical workbook, full processed exports or an existing environment.
+Acquire responses directly from the publishers, then run inspection, cleaning
+and merging as documented in the [project instructions](../README.md#running-the-project).
+Keep a fresh reproduction in a separate directory; do not refresh the retained
+December 6, 2026 research snapshot to make a check pass.
+
+The isolated December 11, 2026 check installed the locked dependencies and ran
+the complete acquisition/preparation workflow successfully. Measurement and
+classification bytes matched; two contextual metadata/HTML responses differed.
+Four CSVs were identical and four differed only in `metadata_vintage`, which
+must reflect the actual new acquisition time. New provenance/manifests therefore
+need not match the old metadata bytes even when analytical values do.
+Exact original full-file reproduction requires the frozen snapshot and the
+same verified processing configuration, rather than a fabricated old timestamp.
+
+The WDI indicator license and OWID-recorded UN license do not establish separate
+workbook/HTML redistribution rights. Those permissions remain unverified, so
+the direct-acquisition route is used for independent local review. The schema
+dictionary and source registers remain available without redistributing the
+full downloaded or merged datasets. Source-access qualifications are recorded
+in the [provenance audit](../docs/data_sources.md#reference-access-and-reproducibility-audit).

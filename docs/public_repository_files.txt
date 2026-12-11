@@ -16,6 +16,7 @@ docs/data_sources.md
 docs/public_repository_files.txt
 figures/.gitkeep
 notebooks/analysis.ipynb
+pytest.ini
 requirements-lock.txt
 requirements.txt
 scripts/__init__.py

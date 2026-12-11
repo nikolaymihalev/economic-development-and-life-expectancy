@@ -51,13 +51,13 @@ Normalize OWID_KOS to project identifier **XKX**, preserving the original source
 code. This confirms entity identity, not equality of measurement methods. XKX is
 not an officially assigned ISO alpha-3 code.
 
-Evidence: [WB Kosovo profile](https://data.worldbank.org/country/kosovo), [UN
+Evidence: [WB Kosovo metadata](https://databank.worldbank.org/metadataglossary/world-development-indicators/country/XKX), [UN
 WPP Kosovo
 entry](https://data.un.org/Data.aspx?d=PopDiv&f=variableID:12%3BcrID:412&q=Kosovo),
 [WB publication explaining
 XKX](https://documents1.worldbank.org/curated/en/898381536311950659/pdf/129794-PUB-v1-overview-PUBLIC-PUBDATE-sept-5-ADD-serries-Europe-and-Central-Asia-Studies.pdf),
 [OWID code
-documentation](https://github.com/owid/skills/blob/main/skills/owid/references/data-api.md).
+documentation](https://docs.owid.io/projects/etl/api/).
 
 **CHI, GGY and JEY remain distinct.** UN M49 lists Guernsey and Jersey
 separately; the Channel Islands government describes the two Bailiwicks as the

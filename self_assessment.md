@@ -1,52 +1,52 @@
 # Academic self-assessment
 
-Scores remain pending a final review of the complete research evidence against
-the six assessment categories. Data preparation and validation alone do not
-establish a completed-project grade.
+The course handout *Final Exam: Project Guidelines* was inspected for its
+deliverables, minimum criteria and six assessment categories. The categories
+and maxima below follow that document. Scores remain **pending** a final
+student and examiner review; verified execution does not establish a grade or
+full compliance with every academic, legal and logistical requirement.
 
-| Criterion | Maximum | Self-assessed score | Evidence for assessment |
+| Criterion | Maximum | Self-assessed score | Verified evidence and assessment limits |
 | --- | ---: | --- | --- |
-| Problem understanding, formulation, and significance | 15 | Pending | Research questions, scope, variable definitions, public-health relevance |
-| Writing and documentation | 20 | Pending | English narrative, source citations, reproducibility, clear limitations |
-| Mathematical understanding and research | 15 | Pending | Statistical assumptions, derivations/interpretation, verified conceptual references |
-| Code quality | 15 | Pending | Readable functions, portable paths, error handling, meaningful tests |
-| Methods and data handling | 20 | Pending | Independent sources, provenance, data-quality decisions, valid methods |
-| Communication | 15 | Pending | Executed notebook, legible figures, coherent explanations and defensible conclusions |
-| Total | 100 | Pending | Complete evidence review |
+| Problem understanding, formulation, and significance | 15 | Pending | Six research questions, explicit units/estimands and coverage, mathematical motivation, answers in the research findings |
+| Writing layout | 20 | Pending | English abstract and narrative, coherent sections and working contents, discussion, consolidated limitations, 479-word conclusion and APA-style bibliography |
+| Mathematical understanding and research | 15 | Pending | Visible descriptive formulas, confidence intervals, Welch/ANOVA/chi-square/paired calculations, Holm, covariance/ranks, OLS normal equations, fit metrics, HC3/influence and log derivatives; library cross-checks |
+| Code quality | 15 | Pending | Student-readable helpers, portable root discovery, explicit validation, deterministic exports/folds and 192 automated tests; complete notebook execution |
+| Methods; data handling / analysis / processing | 20 | Pending | Independent World Bank/UN publishing sources, provenance and reviewed identity/geography, cardinality-checked integration, frozen-input checks, matched/common samples, conditional inference and leakage checks |
+| Communication | 15 | Pending | Executed notebook, 15 attributed scientific figures, effect sizes and units, integrated Bulgaria case study, direct answers and qualified conclusion; residuals are not policy scores |
+| Total | 100 | Pending | Evidence review against the actual course criteria |
 
-## Available evidence and assessment limits
+## Evidence and remaining verification limits
 
-The [academic notebook](notebooks/analysis.ipynb) presents the research questions,
-mathematical motivation, source inspection, cleaning, validated integration
-and exploratory data analysis, followed by conditional model-based inference.
-Supporting evidence includes the [source documentation](docs/data_sources.md),
-[cleaning methodology](docs/data_cleaning_methodology.md),
-[integration methodology](docs/data_merging_methodology.md) and automated tests.
-The notebook includes explicit descriptive formulas, manual verification,
-distribution diagnostics, group and historical summaries, matched endpoints,
-outlier and sensitivity descriptions, and Bulgaria comparisons. Tests validate
-calculation conventions and sample isolation. Attributed scientific figures use
-consistent category encodings, visible sample denominators, mean/median guides,
-matched changes, composition percentages and separate Bulgaria benchmarks.
-Plotted values, membership and percentages are checked against the verified data.
-Visible formulas and library cross-checks cover Student t confidence intervals,
-Welch independent t and ANOVA, classical ANOVA decomposition, Pearson chi-square,
-Cramér's V, paired endpoint t and Holm correction. Four principal tests form one
-family; six gated pairwise comparisons have a separate follow-up correction.
-Nominal effect intervals, variance and Q-Q diagnostics, endpoint matching,
-source-review and geographic sensitivity comparisons are explicit. Tests cover
-invalid inputs, numerical agreement, sample isolation and unchanged analytical
-bytes. Three additional figures distinguish nominal intervals from simultaneous
-inference. Independence, selection, analysis after EDA and demographic uncertainty
-remain limitations. Correlation calculations, rank invariance, simple raw/log
-OLS coefficients, normal equations, fit metrics and HC3/influence formulas are
-verified. Shared reproducible cross-validation folds fit training data only;
-regional holdouts report extrapolations. Residual diagnostics, derivative-based
-log-model interpretations, common-membership historical comparisons, Bulgaria's
-leave-one-out prediction and documented sample alternatives accompany explicit
-observational and dependence limits. Four additional figures support those
-comparisons. Final scientific conclusions are not provided; assessment scores
-remain pending.
+The [academic notebook](notebooks/analysis.ipynb) is the primary deliverable.
+Its abstract summarizes completed research; the
+[research findings](notebooks/analysis.ipynb#13.-Research-Questions-and-Findings),
+[discussion](notebooks/analysis.ipynb#14.-Discussion) and
+[conclusion](notebooks/analysis.ipynb#17.-Conclusion) connect numerical evidence
+to the original questions. Statistical and regression sections retain their
+calculations, sample accounting, diagnostics and interpretation limits.
+
+Supporting records include [sources and attribution](docs/data_sources.md),
+the [schema dictionary](docs/data_dictionary.md),
+[cleaning](docs/data_cleaning_methodology.md) and
+[integration](docs/data_merging_methodology.md) methodologies. Tests cover
+mathematical/library agreement, invalid inputs, matching, family corrections,
+shared training-only validation folds, sensitivity isolation and unchanged bytes.
+
+Independent setup and the documented data workflow were exercised in an
+isolated copy without the original ignored environment or datasets. Fresh
+retrieval metadata differs from the original frozen snapshot, so successful
+workflow execution does not certify archival byte identity. Workbook/HTML
+redistribution permission and two TLS-blocked PCBS references remain unresolved;
+some other valid references reject automated HTTP access. The
+[reproducibility discussion](README.md#reproducibility) distinguishes exact
+snapshot reproduction from a newly acquired vintage.
+
+The inspected handout requires attribution and prohibits plagiarism; it does
+not state a specific permission or prohibition for generative assistance.
+The acknowledgment below is retained. The student must understand and be able
+to defend every source, method, result and limitation; a grader determines
+whether the evidence satisfies the course's expectations.
 
 ## AI assistance acknowledgment
 

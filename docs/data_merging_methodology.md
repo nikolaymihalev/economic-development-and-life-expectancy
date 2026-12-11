@@ -70,8 +70,9 @@ audit.
   histories, not extra members of the primary join universe.
 
 These decisions can selectively exclude economies and early years, affecting
-regional/group composition and comparisons. Future sensitivity work may relax
-documented unresolved geography; no such statistical comparison is executed now.
+regional/group composition and comparisons. The notebook separately evaluates
+the documented assumption admitting complete unresolved FRA/PSE records in 2023;
+that scenario does not change primary eligibility or validate source equivalence.
 
 Evidence, reviewed December 6, 2026:
 
@@ -109,8 +110,8 @@ indicators qualify. It avoids systematically deleting genuine mortality crises.
 Registers distinguish source-confirmed estimates, shocks, recovery and
 unresolved annual estimation concerns. Separate booleans identify unusual
 levels, annual change flags, adjacent years and methodological concerns for
-future sensitivity selection. A review flag is not an exclusion rule. No
-sensitivity analysis is run.
+separate sensitivity selection. A review flag is not an exclusion rule. The
+notebook’s direct-flag exclusion scenario preserves the primary observations.
 
 Evidence, reviewed December 6, 2026:
 
@@ -121,9 +122,9 @@ Evidence, reviewed December 6, 2026:
   [PSE](https://fred.stlouisfed.org/data/SPDYNLE00INPSE).
 - [OWID methodological context](https://ourworldindata.org/grapher/life-expectancy)
   and [Gang et al. survey study](https://doi.org/10.1186/s13031-023-00514-z).
-- [UN Haiti earthquake record](https://www.un.org/en/node/247109),
-  [FAO/FEWS NET Somalia mortality study](https://www.ipcinfo.org/ipcinfo-website/resources/resources-details/fr/c/1129216/),
-  [LSHTM South Sudan study](https://www.lshtm.ac.uk/newsevents/news/2018/war-south-sudan-estimated-have-led-almost-400000-excess-deaths),
+- [UN Haiti earthquake record](https://peacekeeping.un.org/en/node/104023),
+  [FAO/FEWS NET Somalia mortality study](https://www.ipcinfo.org/ipcinfo-website/resources/resources-details/en/c/1129216/),
+  [LSHTM South Sudan study](https://www.lshtm.ac.uk/newsevents/news/2025/war-south-sudan-estimated-have-led-almost-400000-excess-deaths),
   [Palestinian conflict mortality research](https://doi.org/10.1186/s12963-025-00369-x).
 
 External research provides review evidence only. Normal merging, tests and
@@ -144,8 +145,8 @@ balancing, interpolation or imputation.
 
 The natural-log derivative `log_gdp = ln(gdp_per_capita_ppp)` is computed only
 for positive nonmissing GDP, without replacing the original dollar measure or
-filling missing logarithms. It prepares a later model variable but fits no
-model.
+filling missing logarithms. The pipeline computes this variable; the notebook
+fits and evaluates the statistical models separately.
 
 Merge match rates use different source denominators: \(r_G=|G\cap
 L|/|G|\times100\%\) and \(r_L=|G\cap L|/|L|\times100\%\). Match rates describe
@@ -157,13 +158,13 @@ of double-counted.
 The 2023 cross-section is intended for between-economy comparisons. Repeated
 annual observations of an economy are dependent; neither this panel nor a
 regionally connected cross-section automatically satisfies independence for
-ordinary hypothesis tests. Future unweighted summaries estimate an average
+ordinary hypothesis tests. Unweighted summaries estimate an average
 across eligible economies, not population-weighted global life expectancy or
 individual longevity. A later population-weighted analysis would need a separate
 population measure and estimand. Paired 2000/2023 comparisons must retain the
 same eligible economies at both endpoints. Income-group completeness is required
-only for analyses that use income groups. Geography, flagged values and timing
-alternatives remain explicit future sensitivity dimensions.
+only for analyses that use income groups. The notebook evaluates selected geographic and direct-flag alternatives;
+alternative income-timing conventions remain unexamined.
 
 ## Output integrity and redistribution
 
@@ -174,3 +175,9 @@ deterministic; generation timestamps may change. Data-rich audits and analytical
 CSVs remain local under the source-specific redistribution policy documented in
 [data sources](data_sources.md). Publisher and distributor attribution is
 preserved in the documentation and notebook.
+
+Current citation locations were checked on December 11, 2026; original dated
+URLs in the frozen review registers remain unchanged. See the [source-access
+audit](data_sources.md#reference-access-and-reproducibility-audit) for automated
+HTTP/TLS limitations and the distinction between contextual review evidence
+and independent demographic validation.

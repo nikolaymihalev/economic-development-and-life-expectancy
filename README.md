@@ -2,186 +2,140 @@
 
 ## Overview
 
-This project investigates the relationship between national economic resources
-and population health using country-year observations for 2000–2023. It provides
-reproducible acquisition, cleaning, integration, validation and descriptive
-exploration of economic and demographic data. The notebook reports distribution
-diagnostics, income-group and regional summaries, annual trends, matched endpoint
-changes, unusual observations and Bulgaria comparisons. Conditional model-based
-hypothesis tests, nominal confidence intervals and multiplicity-adjusted
-comparisons accompany explicit assumptions and sensitivity analyses.
-Pearson and Spearman association, raw/log GDP regression, held-out errors,
-residual diagnostics and Bulgaria's model-relative outcomes extend the analysis.
+This study examines economic resources and period life expectancy across
+countries and economies during 2000–2023. It combines independent World Bank
+economic and United Nations demographic publishing sources, with historical
+income classifications as supplementary context. The primary 2023 comparison
+contains 195 eligible economies. The [executed academic notebook](notebooks/analysis.ipynb)
+contains the abstract, mathematics, Python calculations, figures, research
+findings, discussion, limitations, conclusion and references.
 
-GDP per capita adjusted for purchasing power parity (PPP), in constant 2021
-international dollars, measures economic output per person while accounting for
-price-level differences. It is a proxy for development, not a complete measure
-of living standards. Period life expectancy at birth summarizes how long a
-newborn would live under the period's age-specific mortality rates; it does not
-predict the realized lifespan of a birth cohort.
+## Research objectives and questions
 
-## Research Objectives
-
-The research framework relates economic resources to longevity, distinguishes
-historical income classifications from GDP, and makes data coverage, geographic
-comparability and sample selection explicit. The mathematical motivation is the
-Preston Curve, which suggests examining a positive association with diminishing
-returns without assuming that this shape holds in the selected data.
-
-## Research Questions
+GDP per capita PPP is an incomplete development proxy. The study asks:
 
 1. Is GDP per capita positively associated with life expectancy?
-2. Does average life expectancy differ between historical income groups?
-3. Are life expectancy differences smaller at higher GDP levels?
-4. How does the relationship differ between 2000 and 2023?
-5. Which economies have unusual life expectancy relative to economic resources?
-6. How does Bulgaria compare with other countries and economies?
+2. Do means differ among historical income groups?
+3. Does a concave specification describe smaller longevity differences at higher GDP?
+4. How do observed associations and matched longevity change over time?
+5. Which outcomes are unusual relative to a fitted economic benchmark?
+6. How does Bulgaria compare descriptively and relative to the fitted relationship?
 
-## Data Sources
+## Key findings
 
-| Role | Publisher / distributor | Measure |
+- Pearson correlation is **0.743275** on raw GDP and **0.858141** on natural log
+  GDP; average-rank Spearman is **0.868890** on either scale.
+- High-minus-Low mean life expectancy differs by **16.702903 years**, with an
+  individual nominal 95% model-based interval **[14.840844, 18.564963]**.
+  The four principal hypotheses reject after their four-test Holm correction,
+  conditional on the working assumptions. Six follow-up comparisons use a
+  separate correction; correlation tests form another secondary family.
+- Mean matched 2000–2023 life expectancy increases by **6.485778 years** among
+  185 economies, with nominal interval **[5.891476, 7.080081]**. This improvement
+  is not attributed to GDP growth.
+
+Both regressions use the same 195 outcomes; RMSE is in years.
+
+| Specification | R² | Training RMSE | Five-fold OOF RMSE | Regional OOF RMSE |
+| --- | ---: | ---: | ---: | ---: |
+| Raw GDP | 0.552458 | 4.720862 | 4.793627 | 5.735275 |
+| Log GDP | 0.736405 | 3.623038 | 3.657360 | 3.896736 |
+
+Log GDP is the preferred descriptive reference on shape, fit, validation and
+influence, while neither model is fully adequate. Its fitted GDP-doubling
+contrast is **3.626781 years**, a property of the specification rather than a
+causal effect. Bulgaria's observed **75.636 years** exceeds unadjusted overall
+and historical Upper-middle medians, but its log-model residual is **−1.702456
+years**. Its residual changes sign under raw GDP; it is not a healthcare score.
+
+## Data sources
+
+| Role | Publisher and distribution | Definition |
 | --- | --- | --- |
-| Primary economic data | [World Bank WDI](https://data.worldbank.org/indicator/NY.GDP.PCAP.PP.KD) | `NY.GDP.PCAP.PP.KD`, constant 2021 international dollars/person |
-| Primary demographic data | [UN DESA Population Division, WPP 2024](https://population.un.org/wpp/), [distributed by OWID](https://ourworldindata.org/grapher/life-expectancy-unwpp) | Period life expectancy at birth, both sexes, years |
-| Supplementary classification | [World Bank historical income classifications](https://datahelpdesk.worldbank.org/knowledgebase/articles/906519-world-bank-country-and-lending-groups) | Income groups based on Atlas-method GNI per capita |
+| Economic primary source | [World Bank WDI](https://data.worldbank.org/indicator/NY.GDP.PCAP.PP.KD) | GDP per capita PPP, `NY.GDP.PCAP.PP.KD`, constant 2021 international dollars/person |
+| Demographic primary source | [UN DESA Population Division, WPP 2024](https://population.un.org/wpp/), [distributed by OWID](https://ourworldindata.org/grapher/life-expectancy-unwpp) | Period life expectancy at birth, both sexes, years |
+| Supplementary classification | [World Bank historical income groups](https://datahelpdesk.worldbank.org/knowledgebase/articles/906519-world-bank-country-and-lending-groups) | Atlas-method GNI classification; actual FY(t+1) headers |
 
 World Bank and the United Nations are the two independent primary publishing
-organizations. OWID processes and distributes the UN series. Income groups are
-supplementary World Bank data and are not another independent primary source.
-[Source documentation](docs/data_sources.md) records attribution, versions,
-licenses and actual retrieval times for the December 6, 2026 snapshot.
+organizations. OWID is the demographic distributor; World Bank income groups
+are not a third independent primary source. The research snapshot was retrieved
+on December 6, 2026. Definitions, actual UTC retrievals, licenses, source-review
+evidence and access qualifications are in [data sources](docs/data_sources.md).
 
-## Dataset Description
+## Dataset description
 
-The 2000–2023 window spans 24 years and supports comparisons over time within
-the historical-estimate period of the selected UN release. The primary
-cross-sectional reference year, 2023, is its latest historical year. Geographic
-and completeness rules yield 195 eligible economies in that year.
+| Locally generated file | Rows | Purpose |
+| --- | ---: | --- |
+| `merged_dataset.csv` | 5,712 | Full primary-key union for audit, including excluded/incomplete observations |
+| `analysis_panel.csv` | 4,634 | Eligible observations across 197 economies, 2000–2023 |
+| `analysis_2023.csv` | 195 | One eligible primary pair per economy in 2023 |
+| `unmatched_keys.csv` | 2,981 | Source presence, missingness and exclusion audit |
 
-| Locally generated dataset | Rows | Columns | Purpose |
-| --- | ---: | ---: | --- |
-| `gdp_clean.csv` | 5,208 | 7 | Independent economic observations |
-| `life_expectancy_clean.csv` | 5,688 | 6 | Independent demographic observations |
-| `income_groups_clean.csv` | 5,376 | 9 | Historical classifications aligned to observation years |
-| `country_metadata_clean.csv` | 217 | 6 | Current metadata with retrieval vintage |
-| `merged_dataset.csv` | 5,712 | 43 | Full primary-key union for audit, 238 economies |
-| `analysis_panel.csv` | 4,634 | 43 | Eligible indicator pairs, 197 economies, 2000–2023 |
-| `analysis_2023.csv` | 195 | 43 | One eligible observation per economy in 2023 |
-| `unmatched_keys.csv` | 2,981 | 5 | Source-presence, missingness and exclusion audit |
-
-Key fields are `country_code`, `country`, `year`, `gdp_per_capita_ppp`,
-`life_expectancy`, historical `income_group`, and `log_gdp`. Source identifiers,
-classification timing, current metadata vintage, review flags and eligibility
-fields preserve the audit trail. See the [data dictionary](docs/data_dictionary.md).
+Four independent cleaned source tables precede integration. Identifiers, fiscal
+and GNI reference years, current-region vintage, review flags and explicit
+eligibility fields retain the audit trail. The 185 matched endpoint economies
+are selected in memory by code. See the [schema dictionary](docs/data_dictionary.md).
 
 ## Methodology
 
-Cleaning verifies the original bytes and manifest, removes reviewed aggregates,
-normalizes schemas and preserves missing values and legitimate extremes. A
-reviewed registry harmonizes Kosovo's alias to project code `XKX`; Channel
-Islands, Jersey and Guernsey remain separate. Historical income for year t uses
-the actual FY(t+1) header, the classification in effect at year-end. Bulgaria's
-2023 classification is FY24, reference GNI year 2022, Upper-middle income.
+Acquisition preserves source bytes and records URLs, UTC times, sizes and
+SHA-256 hashes. Cleaning verifies the snapshot, uses reviewed identities,
+preserves missing values/extremes and aligns historical income to year-end
+FY(t+1). Integration uses cardinality-checked joins, retains the primary union
+for audit and separates primary eligibility from income completeness.
+Unresolved geographic cases remain excluded from the primary analysis.
+See the [cleaning](docs/data_cleaning_methodology.md) and
+[integration](docs/data_merging_methodology.md) methodologies.
 
-Integration uses a one-to-one country/year outer join for the two primary
-indicators, a one-to-one left join for historical income, and a many-to-one
-country-code join for current metadata. Primary eligibility requires both valid
-indicators and reviewed geographic compatibility. Missing income or current
-metadata does not exclude an otherwise eligible pair; income-group comparisons
-have a separate completeness mask. The natural logarithm of positive GDP is
-retained alongside the original dollar measure. No imputation is performed.
+The four principal tests are High-versus-Low Welch t, four-group Welch ANOVA,
+exploratory income/75-year-category chi-square, and paired endpoint t. Holm
+correction is explicit for each stated family; effect intervals remain individual
+nominal 95%. Pearson, average-rank Spearman and raw/log OLS calculations are
+manually verified. HC3 t intervals are primary for conditional coefficient uncertainty.
 
-Schemas, keys, row reconciliation, source presence, classifications and output
-hashes are validated before local file replacement. CSV serialization is
-deterministic. Detailed decisions and evidence are in the
-[cleaning methodology](docs/data_cleaning_methodology.md) and
-[integration methodology](docs/data_merging_methodology.md).
+Both models include an intercept. Raw GDP uses thousands of constant 2021
+international dollars; log GDP uses natural logarithms of the original values.
+Five-fold validation uses shared sorted-code folds and seed 20261209, fitting
+training data only. Regional holdouts report GDP extrapolation. Residual and
+influence diagnostics retain every legitimate primary observation. Common-membership
+historical comparisons, Bulgaria's leave-one-out prediction and documented
+source/geography alternatives are descriptive; no pooled annual OLS or causal
+identification is claimed.
 
-Exploration uses the 2023 cross-section for between-economy descriptions and
-the panel for annual summaries with changing-coverage warnings. Sample variance
-uses `ddof=1`; quartiles use linear interpolation. Corrected skewness and excess
-kurtosis, Freedman–Diaconis histograms and 1.5-IQR candidate fences have explicit
-definitions. A one-to-one code join compares 185 economies eligible in both
-2000 and 2023. Limited descriptive scenarios omit direct life-review records
-or separately admit unresolved FRA/PSE observations, preserving the primary
-sample. Mathematical verification and interpretations appear in the
-[academic notebook](notebooks/analysis.ipynb).
+## Scientific visualizations
 
-Scientific figures use consistent historical income-group colors and marker
-shapes, explicit mean/median guides, source notes and sample denominators.
-The visual comparisons include distributions and boxplots, raw/log GDP
-scatterplots, aligned annual summaries and coverage, matched life expectancy
-changes, an income-composition donut, and Bulgaria's trajectory with separate
-2023 median benchmarks. They describe economies rather than population shares;
-these exploratory figures retain their original descriptive presentation.
+Fifteen attributed figures are embedded in the notebook: distributions, group
+comparisons, annual coverage, matched changes, Bulgaria, nominal intervals,
+Q-Q diagnostics, fitted relationships, influence and model-relative outcomes.
+Standalone 200-DPI PNGs are regenerated locally under `figures/eda/` (eight),
+`figures/inference/` (three) and `figures/regression/` (four). Historical income
+colors and sample denominators are consistent. Residual ranks are conditional
+on the fitted model and are not national-performance rankings.
 
-Statistical inference uses 195 eligible economies in 2023 and 185 code-matched
-2000/2023 endpoint pairs. Four principal tests form one Holm-adjusted family:
-High-versus-Low Welch t, four-group Welch ANOVA, exploratory income membership
-versus a 75-year life expectancy threshold, and paired endpoint t. Classical
-ANOVA is an educational comparison; median-centered Levene and Q-Q plots are
-diagnostics. Six pairwise Welch contrasts follow an adjusted omnibus rejection
-and use a separate six-comparison Holm family. Mean differences in years and
-Cramér's V accompany p-values; mean and contrast intervals are individual,
-nominal 95% intervals rather than simultaneous intervals. Manual calculations
-are checked against SciPy and statsmodels. Secondary source-review and
-FRA/PSE geography scenarios retain the original primary sample and apply Holm
-within each scenario's four tests, without adjustment across scenarios.
-
-The hypotheses follow EDA. Economy-level independence is unverified, the
-economies are not a probability sample of people, and conventional inference
-does not account for all regional dependence, selective coverage or demographic
-estimation uncertainty. Results are exploratory and conditional on the working
-models; they do not establish causal effects or population-weighted outcomes.
-
-Correlation and regression use the same verified 195-economy 2023 sample.
-Pearson coefficients on raw/log GDP and average-rank Spearman are mathematically
-verified. A separate secondary three-test Holm family covers the two Pearson
-tests and one seeded Spearman random-pairing test; log Spearman is redundant.
-The randomization uses 19,999 permutations and reports its finite resolution.
-Both OLS specifications include an intercept: raw GDP is scaled to thousands
-of constant 2021 international dollars, while the natural logarithm uses the
-original dollar values. Coefficients, explained variation and year-scale errors
-are checked manually. Individual nominal HC3 t intervals are primary for
-coefficient uncertainty, with classical errors shown for comparison.
-
-Five-fold cross-validation uses shared economy-code folds and seed 20261209,
-with coefficients fitted only on training observations. Leave-one-current-region-out
-validation reports GDP extrapolations. Residual shape, studentized errors,
-leverage and Cook's distance inform the comparison; screening heuristics do not
-remove observations. The log-GDP model serves as the descriptive reference on
-the observed fit, validation and diagnostics, with neither model fully adequate.
-Derivative-based proportional GDP contrasts, common-membership 2000/2010/2023
-comparisons, Bulgaria's leave-one-out prediction and the documented source/geography
-alternatives remain conditional descriptions. Cross-sectional validation does
-not establish future forecasting accuracy or causal effects.
-
-## Project Structure
+## Project structure
 
 ```text
-data/raw/manifest.json      Original-response provenance; source files stored locally
+notebooks/analysis.ipynb    Complete academic analysis and conclusion
+scripts/                   Acquisition, preparation and statistical helpers
+tests/                     Automated numerical and integrity checks
+data/raw/manifest.json     Frozen-response provenance; response files generated locally
 data/reference/            Reviewed identity, geography and source-value registers
-data/processed/            Generated CSVs and processing manifests
-notebooks/analysis.ipynb    Academic narrative, validation, exploration and inference
-scripts/                   Acquisition, preparation, descriptive and inference helpers
-tests/                     Automated checks
-docs/                      Sources, schemas and methodology
-reports/                   Locally generated quality audits and execution artifacts
-figures/                   Figure directory
-self_assessment.md         Assessment criteria and academic acknowledgment
+data/processed/            Locally generated source and analytical tables
+docs/                      Definitions, sources and methodology
+figures/                   Locally generated scientific exports
+self_assessment.md         Criteria, evidence and academic acknowledgment
 ```
 
 ## Technologies
 
-Python 3.12, pandas, NumPy, requests, openpyxl, Jupyter, nbformat, nbconvert and
-pytest support the implemented data workflow. The dependency files also include
-matplotlib, seaborn, SciPy and statsmodels. Matplotlib and Seaborn produce the
-scientific figures; SciPy and statsmodels supply the verified inferential APIs.
-Simple OLS is implemented without additional modeling dependencies.
+Python 3.12, pandas, NumPy, SciPy, statsmodels, Matplotlib, Seaborn, requests,
+openpyxl, Jupyter and pytest. The verified Windows environment is Python 3.12.16,
+SciPy 1.18.1 and statsmodels 0.14.6. The lockfile records exact tested dependency
+versions; portable requirements describe supported ranges.
 
 ## Installation
 
-From the repository root in Windows PowerShell:
+From a fresh project directory in Windows PowerShell:
 
 ```powershell
 py -3.12 -m venv .venv
@@ -189,89 +143,85 @@ py -3.12 -m venv .venv
 python -m pip install -r requirements-lock.txt
 ```
 
-The verified environment is Python 3.12.16. Replace `py -3.12` with a Python 3.12
-executable if needed. The lockfile records the Windows environment, including
-platform-specific packages. For macOS/Linux, use the portable requirements:
+Use a Python 3.12 executable if the `py` launcher is unavailable. On macOS/Linux,
+create and activate a Python 3.12 environment and install `requirements.txt`;
+the Windows lockfile contains platform-specific packages. The independent
+environment check was performed on Windows, not all supported platforms.
 
-```bash
-python3.12 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements.txt
-```
+## Running the project
 
-## Running the Project
-
-With the environment active, acquire or reuse manifest-verified original files:
+In the activated environment, run these commands from the repository root:
 
 ```bash
 python scripts/download_data.py
 python scripts/inspect_data.py
-```
-
-Default acquisition reuses verified local responses without changing their
-retrieval times. `python scripts/download_data.py --force` explicitly refreshes
-the snapshot and may obtain revised historical values. Retain the original
-snapshot for exact vintage reproduction. Manual access and provenance
-requirements are in the [source documentation](docs/data_sources.md#manual-download-and-network-blockers).
-
-Create the cleaned and integrated datasets locally, then run the checks:
-
-```bash
 python scripts/clean_data.py
 python scripts/merge_data.py
 python -m pytest -q
 python -m jupyter notebook notebooks/analysis.ipynb
 ```
 
-Cleaning and integration are offline and verify frozen input hashes. Existing
-verified cleaned inputs can be reused directly by the merger. A checksum
-failure requires explicit recovery. Select the project's Python kernel; the
-notebook loads local files from either the root or `notebooks/` and makes no live
-requests. It regenerates eight attributed PNGs at 200 DPI under `figures/eda/`;
-these local files are ignored, and figures are also embedded in the executed notebook.
-Three additional statistical figures (nominal mean intervals, Q-Q diagnostics
-and pairwise mean differences) are generated under ignored `figures/inference/`.
-Four regression figures (fitted relationships, residuals, influence and selected
-model-relative outcomes) are generated under ignored `figures/regression/`.
-For headless execution:
+Run each command only after the previous one succeeds. Stop on acquisition,
+checksum or schema failure; do not silently substitute a different snapshot.
+Default acquisition reuses verified local responses. `--force` is an explicit
+refresh and should be used in a separate reproduction directory when retaining
+the original research snapshot. Source-specific manual-access instructions are
+in [data sources](docs/data_sources.md#manual-download-and-network-blockers).
+
+Select the environment's Python kernel. Normal notebook execution loads only
+local verified files and works from the root or `notebooks/`; it makes no live
+requests. For headless execution from the root:
 
 ```bash
 python -c "from pathlib import Path; Path('reports/execution').mkdir(parents=True, exist_ok=True)"
 python -m nbconvert --to notebook --execute notebooks/analysis.ipynb --output analysis.executed.ipynb --output-dir reports/execution --ExecutePreprocessor.timeout=180
 ```
 
-Raw downloads, generated datasets, processing manifests and full data-rich
-audits are stored locally under the source-specific redistribution policy.
-The tracked acquisition manifest and code support verified reproduction;
-publisher revisions can prevent recovery of the identical vintage from live
-endpoints. See [data storage and integrity](data/README.md).
+## Reproducibility
+
+**Exact snapshot reproduction** requires the original frozen response bytes and
+verified processing configuration. **Workflow reproduction** reacquires sources
+and generates a newly documented vintage; live revisions and retrieval metadata
+can differ. The intended [file list](docs/public_repository_files.txt) contains
+code, documentation, references and the acquisition manifest, without cached
+indicator files, processing outputs or a virtual environment.
+
+An isolated public-file copy was tested on December 11, 2026 using a newly
+installed environment and direct acquisition, inspection, cleaning and merging.
+The measurement and classification source bytes matched the research snapshot;
+chart metadata and classification-page HTML changed. Four regenerated CSVs were
+byte-identical; the other four differed only in `metadata_vintage`, reflecting
+the actual new retrieval time. This demonstrates the workflow at the tested
+date, not permanent archival availability. Preserving the original snapshot
+remains necessary for byte-identical provenance and full exports.
+The independently executed notebook reproduced the numerical result summaries
+and all fifteen figure exports byte for byte.
+
+WDI's indicator declares CC BY 4.0; OWID's linked metadata records CC BY 3.0 IGO
+for the UN origins. Workbook-specific and website-HTML redistribution rights
+remain unestablished. Reviewers should acquire those files directly from the
+publishers for local execution. Full raw/processed exports remain excluded from
+Git; attribution and storage details are in [data storage and integrity](data/README.md).
 
 ## Limitations
 
-Missingness and conservative geographic restrictions affect sample composition.
-FRA/PSE coverage questions and specified transition intervals remain unresolved
-in the audit. Unusual life expectancy estimates are retained with review flags;
-agreement with FRED/World Bank may share UN origins and is not independent
-demographic validation. Limited descriptive sensitivity summaries quantify selected flagged-value and
-geography choices. Alternative income timing and broader sensitivity questions
-remain unexamined; small net differences do not establish robustness.
-Limited inferential sensitivity comparisons do not constitute independent
-confirmation or establish equivalence. Nominal confidence intervals do not
-measure uncertainty in the published UN observations themselves.
-
-Current regions are not historical geography. National means conceal inequality,
-GDP omits dimensions of development, and period life expectancy involves
-demographic estimation. Repeated country observations are dependent. Unweighted
-country comparisons concern eligible economies, not population-weighted global
-or individual longevity. Association cannot establish causation.
+These are observational, unweighted economy comparisons. Selective coverage,
+unresolved geography, demographic estimation, historical income timing and
+current regional metadata affect interpretation. Shared context and repeated
+annual observations limit independence. Nominal inference after EDA is conditional;
+multiplicity correction and HC3 do not repair all assumption violations or
+source uncertainty. Omitted health determinants and residual shape concerns
+remain. Cross-sectional validation is not future forecasting, and association
+does not establish causation. Some verified publisher references reject automated
+access; two PCBS evidence PDFs remain unverified because TLS checks fail.
 
 ## References
 
-- World Bank, *World Development Indicators*, `NY.GDP.PCAP.PP.KD`;
-  UN DESA Population Division, *World Population Prospects 2024*, distributed by
-  OWID; and historical World Bank income classifications. Full citations and
-  access records are in [data sources](docs/data_sources.md).
-- Preston, S. H. (1975). *The changing relation between mortality and level of
-  economic development*. Population Studies, 29(2), 231–248.
+- World Bank WDI, UN DESA Population Division WPP 2024 via OWID, and historical
+  World Bank income classifications: [definitions and provenance](docs/data_sources.md).
+- Preston, S. H. (1975). The changing relation between mortality and level of
+  economic development. *Population Studies, 29*(2), 231–248.
   [DOI](https://doi.org/10.1080/00324728.1975.10410201).
-- [Assessment criteria and acknowledgment](self_assessment.md).
+- Full APA-style bibliography and method-specific citations:
+  [academic notebook](notebooks/analysis.ipynb#18.-References).
+- [Assessment evidence and academic assistance acknowledgment](self_assessment.md).

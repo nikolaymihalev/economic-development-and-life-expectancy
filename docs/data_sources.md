@@ -43,7 +43,7 @@ reproduce exact historical bytes.
   records, with nested indicator/country objects. Country metadata includes
   regions, lending types and **current** income classifications.
 
-Verified links:
+Source access links:
 
 - [Indicator and license declaration](https://data.worldbank.org/indicator/NY.GDP.PCAP.PP.KD).
 - [GDP API](https://api.worldbank.org/v2/country/all/indicator/NY.GDP.PCAP.PP.KD?date=2000:2023&format=json&per_page=20000&source=2).
@@ -92,7 +92,7 @@ three-letter code is not proof of ISO membership or historical comparability.
   every byte matches the July 2024 initial release. Both metadata and checksums
   identify the acquired snapshot.
 
-Verified links:
+Source access links:
 
 - [Original UN publisher](https://population.un.org/wpp/).
 - [OWID dataset, processing, source citations and reuse conditions](https://ourworldindata.org/grapher/life-expectancy-unwpp).
@@ -217,11 +217,10 @@ economic development*. Population Studies, 29(2), 231–248. [DOI:
 The bibliographic record is [indexed by
 PubMed](https://pubmed.ncbi.nlm.nih.gov/11630494/); an accessible [2007
 reprint](https://doi.org/10.1093/ije/dym075) discusses the international
-income–mortality relationship. The Preston Curve motivates investigating a
-concave association; it is not an empirical finding of this notebook or a causal
-model for this project.
+income–mortality relationship. The historical reference motivates the specification; it does not establish
+the current sample’s functional form or identify a causal effect.
 
- ## Geographic and demographic review evidence
+## Geographic and demographic review evidence
 
 Geographic definitions and unusual life expectancy observations were reviewed
 using authoritative metadata and historical/methodological references. FRED
@@ -231,3 +230,56 @@ external review series replaces or augments the two primary datasets. Evidence,
 review dates and explicit decisions are in the geographic/life review registers
 and [merging methodology](data_merging_methodology.md). Normal execution uses
 the saved configuration offline and never refreshes the frozen data.
+
+## Reference access and reproducibility audit
+
+On December 11, 2026, an isolated copy of the intended repository files was
+given a new environment from `requirements-lock.txt`. No cached source
+responses, generated tables or existing virtual environment were copied.
+The documented downloader obtained all eight required responses, and inspection,
+cleaning and integration succeeded without changing the research snapshot.
+GDP, country/indicator metadata, life expectancy, full source metadata and the
+historical workbook matched their original bytes. Chart metadata and the
+classification-page HTML differed. Four CSVs matched byte for byte; the remaining
+four differed only in `metadata_vintage`, which correctly records fresh retrieval.
+Exact archival reproduction therefore still requires the retained frozen bytes,
+even when analytical measurements and the workflow are reproduced.
+The independently executed notebook also reproduced all four saved numerical
+result summaries and all fifteen figure exports byte for byte.
+
+The workbook and OWID chart-metadata endpoints returned HTTP 404 to generic HEAD
+checks but succeeded through the actual downloader's GET requests. They are
+**not established broken acquisition URLs**. The original acquisition URLs,
+response bytes, UTC times and hashes in the research manifest are unchanged.
+A future endpoint revision must be reviewed rather than silently substituted on
+a checksum failure.
+
+The obsolete OWID API-documentation link is replaced by the
+[current official documentation](https://docs.owid.io/projects/etl/api/), linked
+from its chart page. World Bank Kosovo documentation is available in the
+[country metadata glossary](https://databank.worldbank.org/metadataglossary/world-development-indicators/country/XKX).
+The Somalia review uses the publisher's
+[English resource record](https://www.ipcinfo.org/ipcinfo-website/resources/resources-details/en/c/1129216/).
+The South Sudan story's
+[current URL](https://www.lshtm.ac.uk/newsevents/news/2025/war-south-sudan-estimated-have-led-almost-400000-excess-deaths)
+contains 2025, but its displayed publication date is September 26, 2018.
+The UN [MINUSTAH fact sheet](https://peacekeeping.un.org/en/node/104023) provides
+authoritative Haiti earthquake context in place of an unverified legacy node.
+These are citation repairs or alternative publisher records; frozen review-register
+URLs and scientific decisions remain unchanged.
+
+HTTP 403 on World Bank, journal DOI, IPC, LSHTM or UN pages is an automated-access
+limitation, not by itself evidence that a reference is invalid. Titles, authors,
+years and relevant content were checked through publisher or authoritative
+indexed records. The two retained PCBS PDF URLs still fail TLS verification and
+their full bibliographic/source details remain unverified. TLS verification was
+not disabled and this review does not resolve Palestinian geographic coverage.
+
+The WDI indicator's CC BY 4.0 declaration was rechecked. OWID explicitly retains
+third-party provider terms; its saved full metadata records CC BY 3.0 IGO for
+the UN origins, while a readable primary UN download-page license statement was
+not independently established. General World Bank website terms do not establish
+workbook-specific or HTML redistribution permission. Those rights remain
+unverified: keep full source files and processed exports local, and let reviewers
+acquire required responses directly from the publishers. The completed
+notebook's bibliography consolidates APA-style scientific and software references.
