@@ -6,12 +6,10 @@ __pycache__/
 .ipynb_checkpoints/
 *.py[cod]
 data/raw/*/*
-!data/raw/*/.gitkeep
 notebooks/*.executed.ipynb
 reports/execution/
 # Full cleaned datasets and data-rich audits remain reproducibly generated locally.
 data/processed/*
-!data/processed/.gitkeep
 reports/data_quality_cleaned.*
 reports/data_quality_merged.*
 # Local working notes and execution records.
@@ -19,6 +17,7 @@ AGENTS.md
 docs/development_log.md
 reports/stage*_implementation.md
 reports/data_quality_initial.*
+reports/final_academic_review.md
 # Reproducibly generated scientific figures.
 figures/eda/
 figures/inference/

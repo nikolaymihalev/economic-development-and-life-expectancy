@@ -3,8 +3,7 @@
 ## Scope, frozen inputs and joins
 
 The integration pipeline combines the verified cleaned source tables for
-2000–2023. It does not perform EDA, statistical graphics, tests, correlation,
-regression or conclusions. The original eight raw responses, acquisition
+2000–2023 into the audit and analytical datasets. The original eight raw responses, acquisition
 manifest, country registry, four cleaned CSVs and cleaned-data manifest are
 verified and preserved. Missing cleaned artifacts may be reproduced using the
 existing offline cleaning pipeline only after raw verification; checksum/schema
@@ -127,7 +126,7 @@ Evidence, reviewed December 6, 2026:
   [LSHTM South Sudan study](https://www.lshtm.ac.uk/newsevents/news/2025/war-south-sudan-estimated-have-led-almost-400000-excess-deaths),
   [Palestinian conflict mortality research](https://doi.org/10.1186/s12963-025-00369-x).
 
-External research provides review evidence only. Normal merging, tests and
+External research provides review evidence only. Normal merging and
 notebook execution use the saved register configuration offline; research does
 not refresh, replace or augment the two primary measurement series.
 

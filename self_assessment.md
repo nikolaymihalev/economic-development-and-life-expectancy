@@ -1,59 +1,46 @@
 # Academic self-assessment
 
-The course handout *Final Exam: Project Guidelines* was inspected for its
-deliverables, minimum criteria and six assessment categories. The categories
-and maxima below follow that document. Scores remain **pending** a final
-student and examiner review; verified execution does not establish a grade or
-full compliance with every academic, legal and logistical requirement.
+My provisional assessment is **88/100**, using the six categories in SoftUni's
+*Final Exam: Project Guidelines*. This is a self-assessment, not an awarded grade.
 
-| Criterion | Maximum | Self-assessed score | Verified evidence and assessment limits |
-| --- | ---: | --- | --- |
-| Problem understanding, formulation, and significance | 15 | Pending | Six research questions, explicit units/estimands and coverage, mathematical motivation, answers in the research findings |
-| Writing layout | 20 | Pending | English abstract and narrative, coherent sections and working contents, discussion, consolidated limitations, 479-word conclusion and APA-style bibliography |
-| Mathematical understanding and research | 15 | Pending | Visible descriptive formulas, confidence intervals, Welch/ANOVA/chi-square/paired calculations, Holm, covariance/ranks, OLS normal equations, fit metrics, HC3/influence and log derivatives; library cross-checks |
-| Code quality | 15 | Pending | Student-readable helpers, portable root discovery, explicit validation, deterministic exports/folds and 192 automated tests; complete notebook execution |
-| Methods; data handling / analysis / processing | 20 | Pending | Independent World Bank/UN publishing sources, provenance and reviewed identity/geography, cardinality-checked integration, frozen-input checks, matched/common samples, conditional inference and leakage checks |
-| Communication | 15 | Pending | Executed notebook, 15 attributed scientific figures, effect sizes and units, integrated Bulgaria case study, direct answers and qualified conclusion; residuals are not policy scores |
-| Total | 100 | Pending | Evidence review against the actual course criteria |
+| Criterion | Maximum | Self-assessed score | Evidence and remaining weaknesses |
+| --- | ---: | ---: | --- |
+| Problem understanding, formulation, and significance | 15 | 14 | Six research questions connect economic resources to period life expectancy. GDP is only one dimension of development. |
+| Writing layout | 20 | 17 | An abstract, contents, mathematical explanations, findings and references organize the report. The notebook remains long, and some wide tables and multi-panel figures need zooming. |
+| Mathematical understanding and research | 15 | 14 | Explicit calculations cover descriptive statistics, hypothesis tests, Holm correction, correlations, OLS, HC3 and influence. Library comparisons support numerical correctness; some approximations are referenced rather than fully derived. |
+| Code quality | 15 | 13 | Functions, portable paths, deterministic outputs and integrity checks support reproduction. Some table-building cells and report functions are lengthy. Development-time automated tests are supplementary and are not included in this submission. |
+| Methods; data handling / analysis / processing | 20 | 17 | Independent World Bank/UN sources, reviewed identities, checked joins, matched samples and training-only validation support the analysis. Dependence, measurement uncertainty and model inadequacy remain unresolved. |
+| Communication | 15 | 13 | Fifteen attributed figures, interpretable differences in years and Bulgaria's case connect results to the research questions. The volume of outputs can obscure the main findings. |
+| Total | 100 | 88 | Provisional assessment of the completed project. |
 
-## Evidence and remaining verification limits
+## Evidence and limitations
 
-The [academic notebook](notebooks/analysis.ipynb) is the primary deliverable.
-Its abstract summarizes completed research; the
-[research findings](notebooks/analysis.ipynb#13.-Research-Questions-and-Findings),
+The [notebook](notebooks/analysis.ipynb) presents the calculations and connects
+its [findings](notebooks/analysis.ipynb#13.-Research-Questions-and-Findings) to the
 [discussion](notebooks/analysis.ipynb#14.-Discussion) and
-[conclusion](notebooks/analysis.ipynb#17.-Conclusion) connect numerical evidence
-to the original questions. Statistical and regression sections retain their
-calculations, sample accounting, diagnostics and interpretation limits.
-
-Supporting records include [sources and attribution](docs/data_sources.md),
-the [schema dictionary](docs/data_dictionary.md),
+[conclusion](notebooks/analysis.ipynb#17.-Conclusion). Source attribution,
+schemas and preparation decisions are documented in [data sources](docs/data_sources.md),
+the [dictionary](docs/data_dictionary.md), and the
 [cleaning](docs/data_cleaning_methodology.md) and
-[integration](docs/data_merging_methodology.md) methodologies. Tests cover
-mathematical/library agreement, invalid inputs, matching, family corrections,
-shared training-only validation folds, sensitivity isolation and unchanged bytes.
+[integration](docs/data_merging_methodology.md) methodologies.
 
-Independent setup and the documented data workflow were exercised in an
-isolated copy without the original ignored environment or datasets. Fresh
-retrieval metadata differs from the original frozen snapshot, so successful
-workflow execution does not certify archival byte identity. Workbook/HTML
-redistribution permission and two TLS-blocked PCBS references remain unresolved;
-some other valid references reject automated HTTP access. The
-[reproducibility discussion](README.md#reproducibility) distinguishes exact
-snapshot reproduction from a newly acquired vintage.
+The [reproduction instructions](README.md#reproducibility) distinguish fresh
+workflow verification from exact reproduction of the original snapshot.
+Workbook/HTML redistribution rights and two TLS-blocked PCBS references remain
+unresolved. Statistical checks do not establish independence, causality or a
+fully adequate model, and successful execution does not demonstrate personal
+understanding of every method.
 
-The inspected handout requires attribution and prohibits plagiarism; it does
-not state a specific permission or prohibition for generative assistance.
-The acknowledgment below is retained. The student must understand and be able
-to defend every source, method, result and limitation; a grader determines
-whether the evidence satisfies the course's expectations.
+The course handout requires credited sources and prohibits cheating and
+plagiarism; it does not specify a generative-assistance policy.
 
 ## AI assistance acknowledgment
 
-OpenAI Codex assisted with project setup, acquisition and inspection code,
-cleaning, integration, descriptive exploration, source review, tests,
-documentation and notebook preparation, including editorial refinement.
-This work is not represented as
-independently authored by the student. The student is responsible for reviewing,
-understanding and explaining the code, sources, results and methodological
-decisions, and for complying with the course's academic integrity requirements.
+OpenAI Codex materially assisted with project setup, acquisition and inspection
+code, cleaning, integration, source review, descriptive analysis, statistical
+reasoning and hypothesis testing, correlation and regression analysis,
+validation, development-time tests, documentation and notebook preparation,
+including editorial refinement. This work is not represented as independently
+authored by the student. The student remains responsible for reviewing and
+explaining the code, sources, results and methodological decisions, and for
+complying with the course's academic integrity requirements.

@@ -64,17 +64,11 @@ evidence and access qualifications are in [data sources](docs/data_sources.md).
 
 ## Dataset description
 
-| Locally generated file | Rows | Purpose |
-| --- | ---: | --- |
-| `merged_dataset.csv` | 5,712 | Full primary-key union for audit, including excluded/incomplete observations |
-| `analysis_panel.csv` | 4,634 | Eligible observations across 197 economies, 2000–2023 |
-| `analysis_2023.csv` | 195 | One eligible primary pair per economy in 2023 |
-| `unmatched_keys.csv` | 2,981 | Source presence, missingness and exclusion audit |
-
-Four independent cleaned source tables precede integration. Identifiers, fiscal
-and GNI reference years, current-region vintage, review flags and explicit
-eligibility fields retain the audit trail. The 185 matched endpoint economies
-are selected in memory by code. See the [schema dictionary](docs/data_dictionary.md).
+The locally generated audit contains 5,712 economy-year rows. Its eligible
+2000–2023 panel contains 4,634 observations across 197 economies, including
+195 in 2023; 185 economies have matched endpoints. Missing values remain
+missing. The [data dictionary](docs/data_dictionary.md) describes the source
+and analytical tables, eligibility fields and provenance.
 
 ## Methodology
 
@@ -93,60 +87,59 @@ correction is explicit for each stated family; effect intervals remain individua
 nominal 95%. Pearson, average-rank Spearman and raw/log OLS calculations are
 manually verified. HC3 t intervals are primary for conditional coefficient uncertainty.
 
-Both models include an intercept. Raw GDP uses thousands of constant 2021
-international dollars; log GDP uses natural logarithms of the original values.
-Five-fold validation uses shared sorted-code folds and seed 20261209, fitting
-training data only. Regional holdouts report GDP extrapolation. Residual and
-influence diagnostics retain every legitimate primary observation. Common-membership
-historical comparisons, Bulgaria's leave-one-out prediction and documented
-source/geography alternatives are descriptive; no pooled annual OLS or causal
-identification is claimed.
-
-## Scientific visualizations
-
-Fifteen attributed figures are embedded in the notebook: distributions, group
-comparisons, annual coverage, matched changes, Bulgaria, nominal intervals,
-Q-Q diagnostics, fitted relationships, influence and model-relative outcomes.
-Standalone 200-DPI PNGs are regenerated locally under `figures/eda/` (eight),
-`figures/inference/` (three) and `figures/regression/` (four). Historical income
-colors and sample denominators are consistent. Residual ranks are conditional
-on the fitted model and are not national-performance rankings.
+Both regressions include an intercept and use the same outcomes. Shared
+five-fold splits fit coefficients on training data only; regional holdouts
+also identify GDP extrapolation. Residual diagnostics, Bulgaria's withheld
+prediction and source/geography alternatives qualify the descriptive comparison.
+The notebook contains all fifteen attributed figures and their mathematical
+explanations. Execution regenerates separate figure exports locally.
 
 ## Project structure
 
 ```text
-notebooks/analysis.ipynb    Complete academic analysis and conclusion
+README.md                  Research summary and reproduction instructions
+requirements.txt           Portable dependency ranges for Python 3.12
+requirements-lock.txt      Original verified Windows dependency versions
+self_assessment.md         Assessment and assistance acknowledgment
+notebooks/analysis.ipynb    Executed academic analysis, figures and references
 scripts/                   Acquisition, preparation and statistical helpers
-tests/                     Automated numerical and integrity checks
-data/raw/manifest.json     Frozen-response provenance; response files generated locally
-data/reference/            Reviewed identity, geography and source-value registers
-data/processed/            Locally generated source and analytical tables
-docs/                      Definitions, sources and methodology
-figures/                   Locally generated scientific exports
-self_assessment.md         Criteria, evidence and academic acknowledgment
+data/README.md             Storage and source-integrity policy
+data/raw/manifest.json     Original research acquisition provenance
+data/reference/            Identity, geography and source-value review registers
+docs/                      Sources, schemas and preparation methodology
 ```
 
-## Technologies
-
-Python 3.12, pandas, NumPy, SciPy, statsmodels, Matplotlib, Seaborn, requests,
-openpyxl, Jupyter and pytest. The verified Windows environment is Python 3.12.16,
-SciPy 1.18.1 and statsmodels 0.14.6. The lockfile records exact tested dependency
-versions; portable requirements describe supported ranges.
+Source responses, processed tables, reports, environments and separate figure
+exports are generated locally and excluded from Git. Output directories are
+created automatically. Development-time automated tests remain in the original
+development workspace and are not part of this submission or its runtime.
 
 ## Installation
 
-From a fresh project directory in Windows PowerShell:
+Use an installed **Python 3.12** interpreter. In Windows PowerShell, from a
+fresh clone's root:
 
 ```powershell
-py -3.12 -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements-lock.txt
+python --version  # Must report Python 3.12.x
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements-lock.txt
 ```
 
-Use a Python 3.12 executable if the `py` launcher is unavailable. On macOS/Linux,
-create and activate a Python 3.12 environment and install `requirements.txt`;
-the Windows lockfile contains platform-specific packages. The independent
-environment check was performed on Windows, not all supported platforms.
+If `python` selects another version, use the full path to an installed Python
+3.12 interpreter for the first two commands, or `py -3.12` if the Python launcher
+is available. Activate the new environment before running the analysis:
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+If PowerShell activation is restricted, use `.\.venv\Scripts\python.exe` in
+place of `python` in the commands below. On macOS/Linux, create a Python 3.12
+virtual environment, activate it with `source .venv/bin/activate`, and install
+`requirements.txt`; the recovered Windows lockfile includes platform-specific
+packages. Its optional development packages, including pytest, are retained
+unchanged to preserve the verified environment; no test suite is required.
+Cross-platform execution has not been independently verified.
 
 ## Running the project
 
@@ -157,7 +150,6 @@ python scripts/download_data.py
 python scripts/inspect_data.py
 python scripts/clean_data.py
 python scripts/merge_data.py
-python -m pytest -q
 python -m jupyter notebook notebooks/analysis.ipynb
 ```
 
@@ -181,21 +173,26 @@ python -m nbconvert --to notebook --execute notebooks/analysis.ipynb --output an
 
 **Exact snapshot reproduction** requires the original frozen response bytes and
 verified processing configuration. **Workflow reproduction** reacquires sources
-and generates a newly documented vintage; live revisions and retrieval metadata
-can differ. The intended [file list](docs/public_repository_files.txt) contains
-code, documentation, references and the acquisition manifest, without cached
-indicator files, processing outputs or a virtual environment.
+and records a fresh vintage; publisher revisions and retrieval metadata can
+differ. The repository contains code, documentation, review registers and the
+original acquisition manifest, without cached responses or processed exports.
+Use a separate copy for fresh acquisition to preserve a retained research snapshot.
 
-An isolated public-file copy was tested on December 11, 2026 using a newly
-installed environment and direct acquisition, inspection, cleaning and merging.
-The measurement and classification source bytes matched the research snapshot;
-chart metadata and classification-page HTML changed. Four regenerated CSVs were
-byte-identical; the other four differed only in `metadata_vintage`, reflecting
-the actual new retrieval time. This demonstrates the workflow at the tested
-date, not permanent archival availability. Preserving the original snapshot
-remains necessary for byte-identical provenance and full exports.
-The independently executed notebook reproduced the numerical result summaries
-and all fifteen figure exports byte for byte.
+Earlier development-time checks exercised isolated acquisition, preparation
+and notebook execution. Those checks predate the final submission cleanup.
+Final-candidate verification is recorded below separately from that evidence.
+
+The final 25-file submission candidate was checked on December 11, 2026 in an
+isolated copy with a newly installed Python 3.12.16 environment and the unchanged
+recovered lockfile. Acquisition, inspection, cleaning, merging and all 74 notebook
+code cells completed successfully without the omitted tests, pytest configuration,
+publication inventory or pre-existing reports. All fifteen figure exports and
+four saved result summaries matched the development reference byte for byte.
+Measurement/classification source bytes were unchanged; chart metadata and page
+HTML differed. Four CSVs were identical and four differed only in the actual
+metadata retrieval time. This verifies the workflow at that date, not permanent
+source availability or exact archival provenance. All relative documentation
+links were also checked.
 
 WDI's indicator declares CC BY 4.0; OWID's linked metadata records CC BY 3.0 IGO
 for the UN origins. Workbook-specific and website-HTML redistribution rights

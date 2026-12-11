@@ -2,9 +2,8 @@
 
 ## Scope and reproducibility
 
-The cleaning pipeline creates independent country/economy-year tables for
-2000–2023. It does not join GDP, life expectancy and income values into an
-analytical dataset. Original SHA-256 checksums, source schemas and indicator
+The cleaning pipeline creates independent country/economy-year source tables for
+2000–2023, ready for integration. Original SHA-256 checksums, source schemas and indicator
 identities are verified before and after processing. Neither raw responses nor
 the acquisition manifest may change. The pipeline is offline; missing/invalid
 inputs require explicit recovery and are never silently downloaded.

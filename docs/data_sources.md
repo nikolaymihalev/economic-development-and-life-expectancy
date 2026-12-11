@@ -55,7 +55,8 @@ The script explicitly pins source `2` to disambiguate WDI. It checks page
 counts, page indices, totals, per-page lengths and metadata consistency across
 pages. Every downloaded page remains an original response; concatenation exists
 only in memory during inspection. The current snapshot fits in one page for each
-API endpoint; mocked tests exercise multiple-page acquisition and truncation.
+API endpoint. Development-time mocked tests exercised multiple-page acquisition
+and truncation; that supplementary suite is not included in this submission.
 
 **License/attribution:** the indicator page explicitly declares **CC BY 4.0**.
 Credit World Bank WDI and `NY.GDP.PCAP.PP.KD`, the source URL, retrieval date,
@@ -233,7 +234,7 @@ the saved configuration offline and never refreshes the frozen data.
 
 ## Reference access and reproducibility audit
 
-On December 11, 2026, an isolated copy of the intended repository files was
+During development on December 11, 2026, an isolated copy of the then-intended repository files was
 given a new environment from `requirements-lock.txt`. No cached source
 responses, generated tables or existing virtual environment were copied.
 The documented downloader obtained all eight required responses, and inspection,
@@ -283,3 +284,5 @@ workbook-specific or HTML redistribution permission. Those rights remain
 unverified: keep full source files and processed exports local, and let reviewers
 acquire required responses directly from the publishers. The completed
 notebook's bibliography consolidates APA-style scientific and software references.
+
+Final submission-candidate verification is recorded in [the project README](../README.md#reproducibility), separately from the earlier development checks.

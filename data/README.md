@@ -75,7 +75,7 @@ and merging as documented in the [project instructions](../README.md#running-the
 Keep a fresh reproduction in a separate directory; do not refresh the retained
 December 6, 2026 research snapshot to make a check pass.
 
-The isolated December 11, 2026 check installed the locked dependencies and ran
+The development-time isolated December 11, 2026 check installed the locked dependencies and ran
 the complete acquisition/preparation workflow successfully. Measurement and
 classification bytes matched; two contextual metadata/HTML responses differed.
 Four CSVs were identical and four differed only in `metadata_vintage`, which
@@ -90,3 +90,5 @@ the direct-acquisition route is used for independent local review. The schema
 dictionary and source registers remain available without redistributing the
 full downloaded or merged datasets. Source-access qualifications are recorded
 in the [provenance audit](../docs/data_sources.md#reference-access-and-reproducibility-audit).
+
+Final submission-candidate verification is recorded in [the project README](../README.md#reproducibility), separately from the earlier development checks.

@@ -463,11 +463,11 @@ def report_markdown(report: dict) -> str:
         "",
         "Unresolved FRA/PSE and historical transition intervals are retained in the audit and conservatively excluded from the primary panel. Decisions can alter sample composition; registry evidence and temporal boundaries are explicit.",
         "",
-        "All reviewed life values remain unchanged. Published FRED/WB agreement can share UN origins and is not independent confirmation. Context does not verify exact annual mortality allocation. Review flags and adjacent-year markers prepare future sensitivity selection without running it.",
+        "All reviewed life values remain unchanged. Published FRED/WB agreement can share UN origins and is not independent confirmation. Context does not verify exact annual mortality allocation. Review flags and adjacent-year markers support the notebook's separate sensitivity comparisons.",
         "",
-        "Current region metadata is not historical geography. Country-year observations are dependent within economies, and cross-sectional dependence remains possible. Future default unweighted country summaries do not estimate population-weighted global or individual life expectancy.",
+        "Current region metadata is not historical geography. Country-year observations are dependent within economies, and cross-sectional dependence remains possible. Unweighted country summaries do not estimate population-weighted global or individual life expectancy.",
         "",
-        "Full data artifacts remain local under the source-specific licensing policy. No substantive analysis or final conclusion is implied. See docs/data_merging_methodology.md for evidence and future design.",
+        "Full data artifacts remain local under the source-specific licensing policy. This report documents preparation; the notebook presents the substantive analysis. See docs/data_merging_methodology.md for evidence and analytical scope.",
         "",
     ]
     return "\n".join(lines)
